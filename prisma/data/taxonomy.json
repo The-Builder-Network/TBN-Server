@@ -92,7 +92,7 @@
       "sortOrder": 18
     },
     {
-      "slug": "cladding-and-fa-ade-specialist",
+      "slug": "cladding-and-facade-specialist",
       "name": "Cladding & Façade Specialist",
       "sortOrder": 19
     },
@@ -1208,37 +1208,37 @@
     {
       "slug": "aluminium-cladding-installer",
       "name": "Aluminium Cladding Installer",
-      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "serviceSlug": "cladding-and-facade-specialist",
       "leadFeeCredits": 12
     },
     {
       "slug": "cladding-contractor",
       "name": "Cladding Contractor",
-      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "serviceSlug": "cladding-and-facade-specialist",
       "leadFeeCredits": 12
     },
     {
       "slug": "curtain-walling-specialist",
       "name": "Curtain Walling Specialist",
-      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "serviceSlug": "cladding-and-facade-specialist",
       "leadFeeCredits": 12
     },
     {
-      "slug": "fa-ade-consultant",
+      "slug": "facade-consultant",
       "name": "Façade Consultant",
-      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "serviceSlug": "cladding-and-facade-specialist",
       "leadFeeCredits": 12
     },
     {
-      "slug": "fa-ade-installer",
+      "slug": "facade-installer",
       "name": "Façade Installer",
-      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "serviceSlug": "cladding-and-facade-specialist",
       "leadFeeCredits": 12
     },
     {
       "slug": "rainscreen-cladding-installer",
       "name": "Rainscreen Cladding Installer",
-      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "serviceSlug": "cladding-and-facade-specialist",
       "leadFeeCredits": 12
     },
     {
@@ -1722,7 +1722,7 @@
       "leadFeeCredits": 10
     },
     {
-      "slug": "fa-ade-engineer",
+      "slug": "facade-engineer",
       "name": "Façade Engineer",
       "serviceSlug": "engineer",
       "leadFeeCredits": 10
