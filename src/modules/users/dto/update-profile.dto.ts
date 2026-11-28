@@ -26,11 +26,11 @@ export class UpdateProfileDto {
   @MaxLength(2000)
   bio?: string;
 
+  /** Also receive related jobs for other trades in my services (tier-2 matching). */
   @IsOptional()
-  @Transform(clean)
-  @IsString()
-  @MaxLength(100)
-  trade?: string;
+  @Transform(toBool)
+  @IsBoolean()
+  relatedLeads?: boolean;
 
   @IsOptional()
   @Transform(toTrimmed)

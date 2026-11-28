@@ -14,6 +14,17 @@ export class GetQuestionsQueryDto {
   @IsOptional()
   @IsString()
   @MaxLength(100)
+  service?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  trade?: string;
+
+  /** Legacy alias for `service`. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
   serviceSlug?: string;
 
   /** A user id, or "mine" for the signed-in user's questions. */

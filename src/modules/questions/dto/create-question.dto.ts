@@ -15,7 +15,15 @@ export class CreateQuestionDto {
   @MaxLength(5000)
   body!: string;
 
+  /** Optional trade; the question's service is derived from it. */
   @IsOptional()
   @IsString()
+  @MaxLength(100)
+  tradeSlug?: string;
+
+  /** Legacy: used only when no trade is given. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
   serviceSlug?: string;
 }

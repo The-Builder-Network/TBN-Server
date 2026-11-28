@@ -16,15 +16,23 @@ import { postcodeDistrict } from '../../common/geo.js';
 import { JobsService } from '../jobs/jobs.service.js';
 import { HiringService } from '../jobs/hiring.service.js';
 import { CreditsService } from '../credits/credits.service.js';
+import {
+  TaxonomyService,
+  toTradesWithService,
+  tradeWithServiceSelect,
+} from '../taxonomy/taxonomy.service.js';
 import type { UpdateProfileDto } from './dto/update-profile.dto.js';
-import type { AddServiceDto } from './dto/add-service.dto.js';
 import type { AddQualificationDto } from './dto/add-qualification.dto.js';
 import type { CreateMessageTemplateDto } from './dto/create-message-template.dto.js';
 import type { UpdateMessageTemplateDto } from './dto/update-message-template.dto.js';
 import type { UpdateUserDto } from './dto/update-user.dto.js';
 
+const tradesInclude = {
+  select: { trade: { select: tradeWithServiceSelect } },
+} as const;
+
 const profileInclude = {
-  services: true,
+  trades: tradesInclude,
   qualifications: true,
   portfolioItems: { orderBy: { sortOrder: 'asc' as const } },
   messageTemplates: { orderBy: { createdAt: 'asc' as const } },
@@ -46,6 +54,7 @@ export class UsersService {
     private readonly jobs: JobsService,
     private readonly hiring: HiringService,
     private readonly credits: CreditsService,
+    private readonly taxonomy: TaxonomyService,
   ) {}
 
   private async getProfileOrThrow(userId: string) {
@@ -72,7 +81,7 @@ export class UsersService {
             accountStatus: true,
           },
         },
-        services: true,
+        trades: tradesInclude,
         qualifications: true,
         portfolioItems: { orderBy: { sortOrder: 'asc' } },
       },
@@ -120,7 +129,6 @@ export class UsersService {
       username: profile.username,
       name: profile.user.name,
       companyName: profile.companyName,
-      trade: profile.trade,
       avatarUrl: profile.user.avatarUrl,
       bio: profile.bio,
       // Only the district is public — a sole trader's postcode is often their home.
@@ -135,7 +143,7 @@ export class UsersService {
       completedJobs: profile.completedJobs,
       badges: this.computeBadges(profile),
       workRadiusMiles: profile.workRadiusMiles,
-      services: [...new Set(profile.services.map((s) => s.serviceSlug))],
+      trades: toTradesWithService(profile.trades.map((t) => t.trade)),
       qualifications: profile.qualifications.map((q) => ({
         name: q.name,
         verified: q.verified,
@@ -182,7 +190,8 @@ export class UsersService {
   ) {
     const checklist = {
       idDocument: !!profile.idDocumentKey,
-      services: profile.services.length > 0,
+      // Key kept as "services" for the web checklist; it now means "at least one trade".
+      services: profile.trades.length > 0,
       workArea: profile.latitude !== null && !!profile.postcode,
       phone: !!user?.phone,
     };
@@ -191,7 +200,6 @@ export class UsersService {
       username: profile.username,
       companyName: profile.companyName,
       bio: profile.bio,
-      trade: profile.trade,
       postcode: profile.postcode,
       workRadiusMiles: profile.workRadiusMiles,
       verificationStatus: profile.verificationStatus,
@@ -215,11 +223,8 @@ export class UsersService {
       completedJobs: profile.completedJobs,
       phone: user?.phone ?? null,
       email: user?.email ?? null,
-      services: profile.services.map((s) => ({
-        id: s.id,
-        serviceSlug: s.serviceSlug,
-        tradeSlug: s.tradeSlug || undefined,
-      })),
+      trades: toTradesWithService(profile.trades.map((t) => t.trade)),
+      relatedLeads: profile.relatedLeads,
       qualifications: profile.qualifications.map((q) => ({
         id: q.id,
         name: q.name,
@@ -288,7 +293,7 @@ export class UsersService {
       data: {
         companyName: dto.companyName,
         bio: dto.bio,
-        trade: dto.trade,
+        relatedLeads: dto.relatedLeads,
         workRadiusMiles: dto.workRadiusMiles,
         guarantee: dto.guarantee,
         responseTime: dto.responseTime,
@@ -310,7 +315,11 @@ export class UsersService {
       select: { phone: true, email: true },
     });
 
-    if (geo || dto.workRadiusMiles !== undefined) {
+    if (
+      geo ||
+      dto.workRadiusMiles !== undefined ||
+      (dto.relatedLeads && !profile.relatedLeads)
+    ) {
       this.jobs
         .backfillLeadsForTradesperson(userId)
         .catch((e: Error) => this.logger.warn(e.message));
@@ -382,7 +391,7 @@ export class UsersService {
         ([k]) =>
           ({
             idDocument: 'an ID document',
-            services: 'at least one service',
+            services: 'at least one trade',
             workArea: 'your work area',
             phone: 'a phone number',
           })[k],
@@ -535,7 +544,7 @@ export class UsersService {
       });
 
       if (tp) {
-        await tx.tradespersonService.deleteMany({
+        await tx.tradespersonTrade.deleteMany({
           where: { tradespersonProfileId: tp.id },
         });
         await tx.portfolioItem.deleteMany({
@@ -556,7 +565,6 @@ export class UsersService {
             username: `deleted-${tp.id}`,
             companyName: null,
             bio: null,
-            trade: null,
             postcode: null,
             latitude: null,
             longitude: null,
@@ -638,57 +646,42 @@ export class UsersService {
     if (user?.avatarUrl) void this.uploads.deleteFile(user.avatarUrl);
   }
 
-  // ── Services ──────────────────────────────────────────────────────────────
+  // ── Trades ────────────────────────────────────────────────────────────────
 
-  async addService(userId: string, dto: AddServiceDto) {
+  /**
+   * Replace the tradesperson's trades (an empty list is allowed; they just stop
+   * getting matched), then backfill leads for open jobs the new set matches.
+   */
+  async setTrades(userId: string, tradeSlugs: string[]) {
     const profile = await this.getProfileOrThrow(userId);
-    const service = await this.prisma.service.findUnique({
-      where: { slug: dto.serviceSlug },
-    });
-    if (!service) throw new BadRequestException('Unknown service');
-    if (dto.tradeSlug) {
-      const trade = await this.prisma.trade.findUnique({
-        where: { slug: dto.tradeSlug },
-      });
-      if (!trade || trade.serviceSlug !== dto.serviceSlug)
-        throw new BadRequestException('Unknown trade for this service');
-    }
-
-    try {
-      const created = await this.prisma.tradespersonService.create({
-        data: {
+    const slugs = await this.taxonomy.requireTrades(tradeSlugs);
+    await this.prisma.$transaction([
+      this.prisma.tradespersonTrade.deleteMany({
+        where: {
           tradespersonProfileId: profile.id,
-          serviceSlug: dto.serviceSlug,
-          tradeSlug: dto.tradeSlug ?? '',
+          tradeSlug: { notIn: slugs },
         },
-      });
-      this.jobs
-        .backfillLeadsForTradesperson(userId)
-        .catch((e: Error) => this.logger.warn(e.message));
-      return {
-        id: created.id,
-        serviceSlug: created.serviceSlug,
-        tradeSlug: created.tradeSlug || undefined,
-      };
-    } catch (err) {
-      if (
-        err instanceof Prisma.PrismaClientKnownRequestError &&
-        err.code === 'P2002'
-      ) {
-        throw new ConflictException('Service already added');
-      }
-      throw err;
-    }
-  }
-
-  async removeService(userId: string, serviceId: string) {
-    const profile = await this.getProfileOrThrow(userId);
-    const service = await this.prisma.tradespersonService.findUnique({
-      where: { id: serviceId },
-    });
-    if (!service || service.tradespersonProfileId !== profile.id)
-      throw new NotFoundException('Service not found');
-    await this.prisma.tradespersonService.delete({ where: { id: serviceId } });
+      }),
+      this.prisma.tradespersonTrade.createMany({
+        data: slugs.map((tradeSlug) => ({
+          tradespersonProfileId: profile.id,
+          tradeSlug,
+        })),
+        skipDuplicates: true,
+      }),
+    ]);
+    const [rows, leadsCreated] = await Promise.all([
+      this.prisma.tradespersonTrade.findMany({
+        where: { tradespersonProfileId: profile.id },
+        ...tradesInclude,
+      }),
+      this.jobs.backfillLeadsForTradesperson(userId),
+    ]);
+    return {
+      trades: toTradesWithService(rows.map((t) => t.trade)),
+      relatedLeads: profile.relatedLeads,
+      leadsCreated,
+    };
   }
 
   // ── Qualifications ────────────────────────────────────────────────────────

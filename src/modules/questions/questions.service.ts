@@ -7,6 +7,7 @@ import {
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
+import { TaxonomyService } from '../taxonomy/taxonomy.service.js';
 import type { CreateQuestionDto } from './dto/create-question.dto.js';
 import type { GetQuestionsQueryDto } from './dto/get-questions-query.dto.js';
 import type { CreateAnswerDto } from './dto/create-answer.dto.js';
@@ -18,22 +19,46 @@ function questionWhere(idOrNumber: string): Prisma.QuestionWhereUniqueInput {
     : { id: idOrNumber };
 }
 
+const tradeRef = { select: { slug: true, name: true } } as const;
+
 @Injectable()
 export class QuestionsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    private readonly taxonomy: TaxonomyService,
   ) {}
+
+  /** `service: ServiceRef | null` for each question (Question.serviceSlug has no relation). */
+  private async serviceRefs(slugs: (string | null)[]) {
+    const wanted = [...new Set(slugs.filter((s): s is string => !!s))];
+    const rows = wanted.length
+      ? await this.prisma.service.findMany({
+          where: { slug: { in: wanted } },
+          select: { slug: true, name: true },
+        })
+      : [];
+    const bySlug = new Map(rows.map((s) => [s.slug, s]));
+    return (slug: string | null) => (slug ? (bySlug.get(slug) ?? null) : null);
+  }
 
   // ── POST /questions ──────────────────────────────────────────────────────
 
   async createQuestion(authorId: string, dto: CreateQuestionDto) {
+    let serviceSlug = dto.serviceSlug;
+    if (dto.tradeSlug) {
+      serviceSlug = (await this.taxonomy.requireTrade(dto.tradeSlug))
+        .serviceSlug;
+    } else if (serviceSlug) {
+      await this.taxonomy.requireService(serviceSlug);
+    }
     const question = await this.prisma.question.create({
       data: {
         authorId,
         title: dto.title,
         body: dto.body,
-        serviceSlug: dto.serviceSlug,
+        tradeSlug: dto.tradeSlug,
+        serviceSlug,
       },
     });
     return { id: question.id, questionNumber: question.questionNumber };
@@ -43,17 +68,20 @@ export class QuestionsService {
 
   async getQuestions(query: GetQuestionsQueryDto) {
     const {
-      serviceSlug,
+      trade,
       authorId,
       sort = 'createdAt',
       order = 'desc',
       page = 1,
       perPage = 20,
     } = query;
+    const service = query.service ?? query.serviceSlug;
 
-    const where: Record<string, unknown> = {};
-    if (serviceSlug) where.serviceSlug = serviceSlug;
-    if (authorId) where.authorId = authorId;
+    const where: Prisma.QuestionWhereInput = {
+      ...(service ? { serviceSlug: service } : {}),
+      ...(trade ? { tradeSlug: trade } : {}),
+      ...(authorId ? { authorId } : {}),
+    };
 
     const [total, questions] = await Promise.all([
       this.prisma.question.count({ where }),
@@ -64,12 +92,16 @@ export class QuestionsService {
         take: perPage,
         include: {
           author: { select: { name: true } },
+          trade: tradeRef,
           answers: {
             select: { isBest: true },
           },
         },
       }),
     ]);
+    const serviceOf = await this.serviceRefs(
+      questions.map((q) => q.serviceSlug),
+    );
 
     const data = questions.map((q) => ({
       id: q.id,
@@ -77,6 +109,9 @@ export class QuestionsService {
       title: q.title,
       body: q.body,
       serviceSlug: q.serviceSlug ?? undefined,
+      tradeSlug: q.tradeSlug ?? undefined,
+      trade: q.trade,
+      service: serviceOf(q.serviceSlug),
       authorName: q.author.name,
       answerCount: q.answerCount,
       hasBestAnswer: q.answers.some((a) => a.isBest),
@@ -101,6 +136,7 @@ export class QuestionsService {
       where: questionWhere(id),
       include: {
         author: { select: { name: true, avatarUrl: true } },
+        trade: tradeRef,
         answers: {
           orderBy: [
             { isBest: 'desc' },
@@ -113,7 +149,14 @@ export class QuestionsService {
                 name: true,
                 avatarUrl: true,
                 tradespersonProfile: {
-                  select: { username: true, trade: true },
+                  select: {
+                    username: true,
+                    trades: {
+                      select: { trade: { select: { name: true } } },
+                      orderBy: { createdAt: 'asc' },
+                      take: 1,
+                    },
+                  },
                 },
               },
             },
@@ -129,6 +172,7 @@ export class QuestionsService {
     });
 
     if (!question) throw new NotFoundException('Question not found');
+    const serviceOf = await this.serviceRefs([question.serviceSlug]);
 
     return {
       id: question.id,
@@ -136,6 +180,9 @@ export class QuestionsService {
       title: question.title,
       body: question.body,
       serviceSlug: question.serviceSlug ?? undefined,
+      tradeSlug: question.tradeSlug ?? undefined,
+      trade: question.trade,
+      service: serviceOf(question.serviceSlug),
       authorName: question.author.name,
       authorAvatar: question.author.avatarUrl ?? undefined,
       authorId: question.authorId,
@@ -146,7 +193,9 @@ export class QuestionsService {
         authorName: a.author.name,
         authorAvatar: a.author.avatarUrl ?? undefined,
         authorUsername: a.author.tradespersonProfile?.username ?? undefined,
-        authorTrade: a.author.tradespersonProfile?.trade ?? undefined,
+        // First trade they listed, as a short label next to the answer.
+        authorTrade:
+          a.author.tradespersonProfile?.trades[0]?.trade.name ?? undefined,
         body: a.body,
         isBest: a.isBest,
         likesCount: a.likesCount,

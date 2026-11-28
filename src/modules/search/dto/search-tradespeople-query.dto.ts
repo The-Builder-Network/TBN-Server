@@ -12,6 +12,26 @@ import { Transform } from 'class-transformer';
 import { toBool, toInt, toTrimmed } from '../../../common/transforms.js';
 
 export class SearchTradespeopleQueryDto {
+  /** Free text (name, company, bio, trade names). */
+  @IsOptional()
+  @Transform(toTrimmed)
+  @IsString()
+  @MaxLength(100)
+  q?: string;
+
+  /** Service slug: tradespeople offering any trade in it. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  service?: string;
+
+  /** Trade slug: tradespeople offering exactly this trade. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  trade?: string;
+
+  /** Legacy aliases for q / service. */
   @IsOptional()
   @Transform(toTrimmed)
   @IsString()

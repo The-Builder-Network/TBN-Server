@@ -1,4 +1,6 @@
 import {
+  ArrayMaxSize,
+  IsArray,
   IsBoolean,
   IsEmail,
   IsEnum,
@@ -37,6 +39,14 @@ export class RegisterDto {
     message: 'Phone must be a valid UK number (e.g. +447911123456)',
   })
   phone?: string;
+
+  /** TRADESPERSON only: the trades they offer (validated against the DB). */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @IsString({ each: true })
+  @MaxLength(100, { each: true })
+  tradeSlugs?: string[];
 
   /** Optional marketing consent (never required to create an account). */
   @IsOptional()

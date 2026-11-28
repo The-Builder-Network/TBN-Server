@@ -13,6 +13,7 @@ import type { User } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { MailService } from '../../common/mail.service.js';
 import { CreditsService, WELCOME_CREDITS } from '../credits/credits.service.js';
+import { TaxonomyService } from '../taxonomy/taxonomy.service.js';
 import type { RegisterDto } from './dto/register.dto.js';
 import type { LoginDto } from './dto/login.dto.js';
 
@@ -35,6 +36,7 @@ export class AuthService {
     private readonly config: ConfigService,
     private readonly mail: MailService,
     private readonly credits: CreditsService,
+    private readonly taxonomy: TaxonomyService,
   ) {}
 
   // ── Tokens ──────────────────────────────────────────────────
@@ -105,6 +107,10 @@ export class AuthService {
     const emailVerifyToken = randomBytes(32).toString('hex');
     const username = await this.generateUsername(dto.name);
     const isTrade = dto.role === 'TRADESPERSON';
+    const tradeSlugs =
+      isTrade && dto.tradeSlugs?.length
+        ? await this.taxonomy.requireTrades(dto.tradeSlugs)
+        : [];
 
     const user = await this.prisma.$transaction(async (tx) => {
       const created = await tx.user.create({
@@ -119,7 +125,18 @@ export class AuthService {
           emailVerifyExpiry: new Date(Date.now() + EMAIL_VERIFY_TTL_MS),
           marketingOptIn: dto.marketingOptIn ?? false,
           marketingOptInAt: dto.marketingOptIn ? new Date() : null,
-          ...(isTrade ? { tradespersonProfile: { create: { username } } } : {}),
+          ...(isTrade
+            ? {
+                tradespersonProfile: {
+                  create: {
+                    username,
+                    trades: {
+                      create: tradeSlugs.map((tradeSlug) => ({ tradeSlug })),
+                    },
+                  },
+                },
+              }
+            : {}),
         },
       });
       if (isTrade && WELCOME_CREDITS > 0) {

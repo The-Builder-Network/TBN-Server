@@ -3,6 +3,10 @@ import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { PostcodeService } from '../../common/postcode.service.js';
 import { haversineMiles, postcodeDistrict } from '../../common/geo.js';
+import {
+  toTradesWithService,
+  tradeWithServiceSelect,
+} from '../taxonomy/taxonomy.service.js';
 import type { SearchTradespeopleQueryDto } from './dto/search-tradespeople-query.dto.js';
 
 const MAX_GEO_CANDIDATES = 2000;
@@ -16,14 +20,15 @@ export class SearchService {
 
   async searchTradespeople(query: SearchTradespeopleQueryDto) {
     const {
-      query: term,
-      serviceSlug,
       guarantee,
       postcode,
       radiusMiles,
       sort = 'rating',
       order = 'desc',
     } = query;
+    const term = query.q ?? query.query;
+    const service = query.service ?? query.serviceSlug;
+    const trade = query.trade;
     const page = query.page ?? 1;
     const perPage = query.perPage ?? 20;
 
@@ -31,22 +36,33 @@ export class SearchService {
     const where: Prisma.TradespersonProfileWhereInput = {
       verificationStatus: 'APPROVED',
       user: { accountStatus: 'ACTIVE' },
-      ...(serviceSlug ? { services: { some: { serviceSlug } } } : {}),
       ...(guarantee !== undefined ? { guarantee } : {}),
-      ...(term
-        ? {
-            OR: [
-              { companyName: { contains: term, mode: 'insensitive' } },
-              { bio: { contains: term, mode: 'insensitive' } },
-              { trade: { contains: term, mode: 'insensitive' } },
-              { user: { name: { contains: term, mode: 'insensitive' } } },
-            ],
-          }
-        : {}),
+      AND: [
+        trade ? { trades: { some: { tradeSlug: trade } } } : {},
+        service
+          ? { trades: { some: { trade: { serviceSlug: service } } } }
+          : {},
+        term
+          ? {
+              OR: [
+                { companyName: { contains: term, mode: 'insensitive' } },
+                { bio: { contains: term, mode: 'insensitive' } },
+                {
+                  trades: {
+                    some: {
+                      trade: { name: { contains: term, mode: 'insensitive' } },
+                    },
+                  },
+                },
+                { user: { name: { contains: term, mode: 'insensitive' } } },
+              ],
+            }
+          : {},
+      ],
     };
     const include = {
       user: { select: { id: true, name: true, avatarUrl: true } },
-      services: { select: { serviceSlug: true } },
+      trades: { select: { trade: { select: tradeWithServiceSelect } } },
     } satisfies Prisma.TradespersonProfileInclude;
     const sortField = {
       rating: 'avgRating',
@@ -115,7 +131,6 @@ export class SearchService {
         name: p.user.name,
         avatarUrl: p.user.avatarUrl,
         companyName: p.companyName,
-        trade: p.trade,
         bio: p.bio ? p.bio.slice(0, 200) : null,
         location: postcodeDistrict(p.postcode),
         distanceMiles:
@@ -127,7 +142,7 @@ export class SearchService {
         completedJobs: p.completedJobs,
         verified: true,
         guarantee: p.guarantee,
-        services: [...new Set(p.services.map((s) => s.serviceSlug))],
+        trades: toTradesWithService(p.trades.map((t) => t.trade)),
       })),
       meta: { page, perPage, total, totalPages: Math.ceil(total / perPage) },
     };

@@ -3,6 +3,7 @@ import {
   Get,
   Post,
   Patch,
+  Put,
   Delete,
   Param,
   Body,
@@ -22,7 +23,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import type { JwtPayload } from '../auth/auth.service.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
-import { AddServiceDto } from './dto/add-service.dto.js';
+import { UpdateTradesDto } from './dto/update-trades.dto.js';
 import { AddQualificationDto } from './dto/add-qualification.dto.js';
 import { CreateMessageTemplateDto } from './dto/create-message-template.dto.js';
 import { UpdateMessageTemplateDto } from './dto/update-message-template.dto.js';
@@ -162,7 +163,7 @@ export class UsersController {
     return this.usersService.uploadIdDocument(user.sub, file);
   }
 
-  // ── SERVICES ──────────────────────────────────────────────────────────────
+  // ── TRADES & LEADS ────────────────────────────────────────────────────────
 
   @Post('me/leads/refresh')
   @UseGuards(JwtAuthGuard, RolesGuard)
@@ -172,26 +173,14 @@ export class UsersController {
     return this.usersService.refreshLeads(user.sub);
   }
 
-  @Post('me/services')
+  @Put('me/trades')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('TRADESPERSON')
-  @HttpCode(HttpStatus.CREATED)
-  async addService(
+  async setTrades(
     @CurrentUser() user: JwtPayload,
-    @Body() dto: AddServiceDto,
+    @Body() dto: UpdateTradesDto,
   ) {
-    return this.usersService.addService(user.sub, dto);
-  }
-
-  @Delete('me/services/:id')
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('TRADESPERSON')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  async removeService(
-    @CurrentUser() user: JwtPayload,
-    @Param('id') id: string,
-  ) {
-    return this.usersService.removeService(user.sub, id);
+    return this.usersService.setTrades(user.sub, dto.tradeSlugs);
   }
 
   // ── QUALIFICATIONS ────────────────────────────────────────────────────────
