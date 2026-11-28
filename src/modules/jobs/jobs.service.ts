@@ -131,7 +131,7 @@ export class JobsService {
         return { job, leads };
       });
 
-      void this.notifyNewLeads(job, leads);
+      void this.notifyNewLeads({ ...job, trade }, leads);
 
       return {
         id: job.id,
@@ -261,7 +261,7 @@ export class JobsService {
       id: string;
       title: string;
       placeName: string | null;
-      serviceSlug: string;
+      trade: { name: string };
     },
     leads: {
       id: string;
@@ -283,24 +283,30 @@ export class JobsService {
       ).map((p) => p.userId),
     );
     const where = job.placeName ? ` in ${job.placeName}` : '';
+    const trade = job.trade.name;
+    const free =
+      'Expressing interest is free — you only pay the lead fee if they shortlist you.';
     await this.notifications.notifyMany(
       leads.map<NotifyInput>((l) => ({
         userId: l.tradespersonId,
         type: l.invited ? 'JOB_INVITE' : 'NEW_LEAD',
+        // e.g. "New Boiler Installer lead in Leeds: Replace my combi boiler"
         title: l.invited
-          ? `You've been invited to quote: ${job.title}`
-          : `New lead${where}: ${job.title}`,
+          ? `You've been invited to quote for a ${trade} job: ${job.title}`
+          : `New ${trade} lead${where}: ${job.title}`,
         linkUrl: `/tradesperson/my-leads/${l.id}`,
         // Email only trades who can actually respond.
         email: approved.has(l.tradespersonId)
           ? {
               subject: l.invited
-                ? `A homeowner invited you to quote${where}`
-                : `New ${job.title} lead${where}`,
+                ? `A homeowner invited you to quote for a ${trade} job${where}`
+                : `New ${trade} lead${where}`,
               paragraphs: [
                 l.invited
-                  ? 'A homeowner has invited you to quote for their job. Expressing interest is free — you only pay the lead fee if they shortlist you.'
-                  : 'A homeowner near you has posted a job that matches your services. Expressing interest is free — you only pay the lead fee if they shortlist you.',
+                  ? `A homeowner has invited you to quote for their ${trade} job "${job.title}". ${free}`
+                  : l.matchType === 'TRADE'
+                    ? `A homeowner near you needs a ${trade}: "${job.title}". ${free}`
+                    : `A homeowner near you has posted a ${trade} job related to your trades: "${job.title}". ${free}`,
               ],
               ctaLabel: 'View lead',
             }

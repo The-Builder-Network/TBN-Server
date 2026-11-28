@@ -11,6 +11,7 @@ import { CreditsService } from '../credits/credits.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { PostcodeService } from '../../common/postcode.service.js';
 import { haversineMiles } from '../../common/geo.js';
+import { pluralTrade } from '../taxonomy/taxonomy.service.js';
 import type {
   GetLeadsQueryDto,
   LeadTab,
@@ -345,7 +346,7 @@ export class LeadsService {
       async (tx) => {
         const lead = await tx.lead.findUnique({
           where: { id: leadId },
-          include: { job: true },
+          include: { job: { include: { trade: { select: { name: true } } } } },
         });
         if (!lead) throw new NotFoundException('Lead not found');
         if (lead.tradespersonId !== tradespersonId)
@@ -420,15 +421,23 @@ export class LeadsService {
       trade?.tradespersonProfile?.companyName ||
       trade?.name ||
       'A tradesperson';
+    const { job } = result.lead;
+    const interested = await this.prisma.lead.count({
+      where: { jobId: job.id, interestedAt: { not: null } },
+    });
     void this.notifications.notify({
-      userId: result.lead.job.homeownerId,
+      userId: job.homeownerId,
       type: 'NEW_INTEREST',
-      title: `${who} is interested in "${result.lead.job.title}"`,
+      // "3 Kitchen Fitters are interested in …" once several have responded.
+      title:
+        interested > 1
+          ? `${interested} ${pluralTrade(job.trade.name)} are interested in "${job.title}"`
+          : `${who} is interested in "${job.title}"`,
       linkUrl: `/homeowner/my-jobs/${result.lead.jobId}`,
       email: {
-        subject: `${who} is interested in your job`,
+        subject: `${who} is interested in your ${job.trade.name} job`,
         paragraphs: [
-          `${who} has expressed interest in "${result.lead.job.title}".`,
+          `${who} has expressed interest in "${job.title}".`,
           'Review their profile and reviews, then shortlist them to exchange contact details — or decline if they are not right for the job.',
         ],
         ctaLabel: 'View your job',

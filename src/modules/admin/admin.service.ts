@@ -367,7 +367,7 @@ export class AdminService {
       type: 'ACCOUNT_VERIFIED',
       title: 'Your profile is verified',
       body: 'You can now express interest in leads and appear in search results.',
-      linkUrl: '/tradesperson/leads',
+      linkUrl: '/tradesperson/my-leads',
       email: {
         subject: 'You’re verified on The Builder Network',
         heading: 'Your profile has been approved',
