@@ -32,6 +32,11 @@ export class GetLeadsQueryDto {
   serviceSlug?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  tradeSlug?: string;
+
+  @IsOptional()
   @Transform(toInt)
   @IsInt()
   @Min(1)

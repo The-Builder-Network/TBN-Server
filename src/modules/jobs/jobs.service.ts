@@ -14,6 +14,11 @@ import {
   NotificationsService,
   type NotifyInput,
 } from '../notifications/notifications.service.js';
+import {
+  TaxonomyService,
+  toTradesWithService,
+  tradeWithServiceSelect,
+} from '../taxonomy/taxonomy.service.js';
 import type { CreateJobDto } from './dto/create-job.dto.js';
 import type { GetJobsQueryDto } from './dto/get-jobs-query.dto.js';
 
@@ -21,10 +26,22 @@ export const JOB_LISTING_DAYS = 30;
 export const LEAD_RESPONSE_DAYS = 7;
 export const SHORTLIST_CAP = 5;
 export const INVITE_CAP = 10;
+/** Below this many verified exact-trade matches, the job also goes to related trades in its service. */
+export const TRADE_MATCH_TARGET = 10;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Trades whose verification is in these states never receive leads. */
 const BLOCKED_VERIFICATION = ['REJECTED', 'SUSPENDED'] as const;
+
+/** Profiles that may receive leads at all (pending trades preview; only approved can act). */
+const LEAD_ELIGIBLE: Prisma.TradespersonProfileWhereInput = {
+  verificationStatus: { notIn: [...BLOCKED_VERIFICATION] },
+  user: { accountStatus: 'ACTIVE' },
+  latitude: { not: null },
+  longitude: { not: null },
+};
+
+const refSelect = { select: { slug: true, name: true } } as const;
 
 /** Accept either the public job number ("123") or the internal id. */
 export function jobWhere(idOrNumber: string): Prisma.JobWhereUniqueInput {
@@ -42,6 +59,7 @@ export class JobsService {
     private readonly uploads: UploadsService,
     private readonly postcode: PostcodeService,
     private readonly notifications: NotificationsService,
+    private readonly taxonomy: TaxonomyService,
   ) {}
 
   // ── Create ────────────────────────────────────────────────────────────────
@@ -51,10 +69,13 @@ export class JobsService {
     dto: CreateJobDto,
     files: Express.Multer.File[],
   ) {
-    const service = await this.prisma.service.findUnique({
-      where: { slug: dto.serviceSlug },
-    });
-    if (!service) throw new BadRequestException('Unknown service');
+    // The service is always derived from the trade, never trusted from the client.
+    const trade = await this.taxonomy.requireTrade(dto.tradeSlug);
+    if (dto.serviceSlug && dto.serviceSlug !== trade.serviceSlug) {
+      throw new BadRequestException(
+        `${trade.name} belongs to ${trade.service.name}, not ${dto.serviceSlug}`,
+      );
+    }
 
     const geo = await this.postcode.geocode(dto.postcode);
 
@@ -92,8 +113,8 @@ export class JobsService {
             homeownerId,
             title: dto.title,
             description: dto.description,
-            serviceSlug: dto.serviceSlug,
-            tradeSlug: dto.tradeSlug,
+            tradeSlug: trade.slug,
+            serviceSlug: trade.serviceSlug,
             postcode: geo.postcode,
             postcodeDistrict: geo.district,
             placeName: geo.placeName,
@@ -101,12 +122,12 @@ export class JobsService {
             longitude: geo.longitude,
             answersJson: (dto.answers ??
               []) as unknown as Prisma.InputJsonValue,
-            leadFeeCredits: service.leadFeeCredits,
+            leadFeeCredits: trade.leadFeeCredits,
             expiresAt: new Date(now + JOB_LISTING_DAYS * DAY_MS),
             attachments: { create: uploaded },
           },
         });
-        const leads = await this.createMatchedLeads(tx, job, invitee?.userId);
+        const leads = await this.createMatchedLeads(tx, job, invitee);
         return { job, leads };
       });
 
@@ -128,64 +149,92 @@ export class JobsService {
   }
 
   /**
-   * Create AVAILABLE leads for every nearby trade offering the service.
-   * Pending trades get leads too (they can preview), but only approved trades
-   * can act on them. Invited trades get a lead regardless of distance.
+   * Tier 1: every eligible, in-radius trade who offers the job's exact trade (matchType TRADE).
+   * Tier 2: if fewer than TRADE_MATCH_TARGET *verified* trades matched, also in-radius trades
+   * with "related leads" on who offer another trade in the same service (matchType SERVICE).
+   * Pending trades get leads too (they can preview), but only approved trades can act.
+   * An invited trade always gets a lead: TRADE if they offer the job's trade, else SERVICE.
    */
   private async createMatchedLeads(
     tx: Prisma.TransactionClient,
     job: {
       id: string;
+      tradeSlug: string;
       serviceSlug: string;
       latitude: number | null;
       longitude: number | null;
       leadFeeCredits: number;
     },
-    invitedUserId?: string,
+    invitee?: { userId: string; trades: { tradeSlug: string }[] } | null,
   ) {
-    if (job.latitude === null || job.longitude === null) return [];
-    const candidates = await tx.tradespersonProfile.findMany({
-      where: {
-        verificationStatus: { notIn: [...BLOCKED_VERIFICATION] },
-        user: { accountStatus: 'ACTIVE' },
-        latitude: { not: null },
-        longitude: { not: null },
-        services: { some: { serviceSlug: job.serviceSlug } },
-      },
-      select: {
-        userId: true,
-        latitude: true,
-        longitude: true,
-        workRadiusMiles: true,
-      },
-    });
-
     const expiresAt = new Date(Date.now() + LEAD_RESPONSE_DAYS * DAY_MS);
     const rows = new Map<string, Prisma.LeadCreateManyInput>();
-    for (const tp of candidates) {
-      const dist = haversineMiles(
-        job.latitude,
-        job.longitude,
-        tp.latitude!,
-        tp.longitude!,
-      );
-      if (dist <= tp.workRadiusMiles) {
+    const { latitude, longitude } = job;
+
+    if (latitude !== null && longitude !== null) {
+      const inRadius = async (where: Prisma.TradespersonProfileWhereInput) =>
+        (
+          await tx.tradespersonProfile.findMany({
+            where: { ...LEAD_ELIGIBLE, ...where },
+            select: {
+              userId: true,
+              latitude: true,
+              longitude: true,
+              workRadiusMiles: true,
+              verificationStatus: true,
+            },
+          })
+        )
+          .map((tp) => ({
+            ...tp,
+            dist: haversineMiles(
+              latitude,
+              longitude,
+              tp.latitude!,
+              tp.longitude!,
+            ),
+          }))
+          .filter((tp) => tp.dist <= tp.workRadiusMiles);
+      const add = (
+        tp: { userId: string; dist: number },
+        matchType: 'TRADE' | 'SERVICE',
+      ) =>
         rows.set(tp.userId, {
           jobId: job.id,
           tradespersonId: tp.userId,
           creditCost: job.leadFeeCredits,
-          distanceMiles: Math.round(dist * 10) / 10,
+          distanceMiles: Math.round(tp.dist * 10) / 10,
+          matchType,
           expiresAt,
         });
+
+      const tier1 = await inRadius({
+        trades: { some: { tradeSlug: job.tradeSlug } },
+      });
+      tier1.forEach((tp) => add(tp, 'TRADE'));
+      const verified = tier1.filter(
+        (tp) => tp.verificationStatus === 'APPROVED',
+      ).length;
+      if (verified < TRADE_MATCH_TARGET) {
+        const tier2 = await inRadius({
+          relatedLeads: true,
+          userId: { notIn: tier1.map((tp) => tp.userId) },
+          trades: { some: { trade: { serviceSlug: job.serviceSlug } } },
+        });
+        tier2.forEach((tp) => add(tp, 'SERVICE'));
       }
     }
-    if (invitedUserId) {
-      const existing = rows.get(invitedUserId);
-      rows.set(invitedUserId, {
+
+    if (invitee) {
+      const existing = rows.get(invitee.userId);
+      rows.set(invitee.userId, {
         jobId: job.id,
-        tradespersonId: invitedUserId,
+        tradespersonId: invitee.userId,
         creditCost: job.leadFeeCredits,
         distanceMiles: existing?.distanceMiles ?? null,
+        matchType: invitee.trades.some((t) => t.tradeSlug === job.tradeSlug)
+          ? 'TRADE'
+          : 'SERVICE',
         expiresAt,
         invited: true,
         invitedAt: new Date(),
@@ -198,7 +247,12 @@ export class JobsService {
     });
     return tx.lead.findMany({
       where: { jobId: job.id },
-      select: { id: true, tradespersonId: true, invited: true },
+      select: {
+        id: true,
+        tradespersonId: true,
+        invited: true,
+        matchType: true,
+      },
     });
   }
 
@@ -209,7 +263,12 @@ export class JobsService {
       placeName: string | null;
       serviceSlug: string;
     },
-    leads: { id: string; tradespersonId: string; invited: boolean }[],
+    leads: {
+      id: string;
+      tradespersonId: string;
+      invited: boolean;
+      matchType: 'TRADE' | 'SERVICE';
+    }[],
   ) {
     if (leads.length === 0) return;
     const approved = new Set(
@@ -259,6 +318,7 @@ export class JobsService {
         userId: true,
         verificationStatus: true,
         user: { select: { accountStatus: true } },
+        trades: { select: { tradeSlug: true } },
       },
     });
     if (!profile || profile.user.accountStatus !== 'ACTIVE') {
@@ -283,6 +343,8 @@ export class JobsService {
         'You can only invite tradespeople to open jobs',
       );
     const trade = await this.findInvitableTrade(username);
+    // Inviting someone who doesn't list the job's trade is allowed; the web warns first.
+    const tradeMatch = trade.trades.some((t) => t.tradeSlug === job.tradeSlug);
 
     const invitedCount = await this.prisma.lead.count({
       where: { jobId: job.id, invited: true },
@@ -298,7 +360,8 @@ export class JobsService {
         jobId_tradespersonId: { jobId: job.id, tradespersonId: trade.userId },
       },
     });
-    if (existing?.invited) return { leadId: existing.id, alreadyInvited: true };
+    if (existing?.invited)
+      return { leadId: existing.id, alreadyInvited: true, tradeMatch };
     if (
       existing &&
       existing.status !== 'AVAILABLE' &&
@@ -308,10 +371,12 @@ export class JobsService {
         leadId: existing.id,
         alreadyInvited: false,
         alreadyResponded: true,
+        tradeMatch,
       };
     }
 
     const expiresAt = new Date(Date.now() + LEAD_RESPONSE_DAYS * DAY_MS);
+    const matchType = tradeMatch ? 'TRADE' : 'SERVICE';
     const lead = await this.prisma.lead.upsert({
       where: {
         jobId_tradespersonId: { jobId: job.id, tradespersonId: trade.userId },
@@ -320,6 +385,7 @@ export class JobsService {
         jobId: job.id,
         tradespersonId: trade.userId,
         creditCost: job.leadFeeCredits,
+        matchType,
         invited: true,
         invitedAt: new Date(),
         expiresAt,
@@ -327,19 +393,29 @@ export class JobsService {
       update: {
         invited: true,
         invitedAt: new Date(),
+        matchType,
         status: 'AVAILABLE',
         dismissedAt: null,
         expiresAt,
       },
     });
     void this.notifyNewLeads(job, [
-      { id: lead.id, tradespersonId: trade.userId, invited: true },
+      {
+        id: lead.id,
+        tradespersonId: trade.userId,
+        invited: true,
+        matchType,
+      },
     ]);
-    return { leadId: lead.id, alreadyInvited: false };
+    return { leadId: lead.id, alreadyInvited: false, tradeMatch };
   }
 
-  // ── Backfill leads when a trade changes services / work area ─────────────
+  // ── Backfill leads when a trade changes trades / work area ───────────────
 
+  /**
+   * Give a tradesperson leads for open jobs they would have matched at posting
+   * time, using the same tiers as createMatchedLeads. Never removes leads.
+   */
   async backfillLeadsForTradesperson(tradespersonId: string): Promise<number> {
     const profile = await this.prisma.tradespersonProfile.findUnique({
       where: { userId: tradespersonId },
@@ -348,7 +424,10 @@ export class JobsService {
         longitude: true,
         workRadiusMiles: true,
         verificationStatus: true,
-        services: { select: { serviceSlug: true } },
+        relatedLeads: true,
+        trades: {
+          select: { tradeSlug: true, trade: { select: { serviceSlug: true } } },
+        },
         user: { select: { accountStatus: true } },
       },
     });
@@ -360,47 +439,92 @@ export class JobsService {
         profile.verificationStatus,
       ) ||
       profile.user.accountStatus !== 'ACTIVE' ||
-      profile.services.length === 0
+      profile.trades.length === 0
     ) {
       return 0;
     }
+    const { latitude, longitude } = profile;
+    const tradeSlugs = profile.trades.map((t) => t.tradeSlug);
+    const serviceSlugs = profile.relatedLeads
+      ? [...new Set(profile.trades.map((t) => t.trade.serviceSlug))]
+      : [];
 
-    const activeJobs = await this.prisma.job.findMany({
+    // A trade they just added upgrades existing related (SERVICE) leads to TRADE.
+    await this.prisma.lead.updateMany({
       where: {
-        status: 'ACTIVE',
-        expiresAt: { gt: new Date() },
-        serviceSlug: { in: profile.services.map((s) => s.serviceSlug) },
-        homeownerId: { not: tradespersonId },
-        latitude: { not: null },
-        longitude: { not: null },
+        tradespersonId,
+        matchType: 'SERVICE',
+        job: { tradeSlug: { in: tradeSlugs } },
       },
-      select: {
-        id: true,
-        latitude: true,
-        longitude: true,
-        leadFeeCredits: true,
-      },
+      data: { matchType: 'TRADE' },
     });
 
-    const expiresAt = new Date(Date.now() + LEAD_RESPONSE_DAYS * DAY_MS);
-    const data: Prisma.LeadCreateManyInput[] = [];
-    for (const job of activeJobs) {
-      const dist = haversineMiles(
-        job.latitude!,
-        job.longitude!,
-        profile.latitude,
-        profile.longitude,
-      );
-      if (dist <= profile.workRadiusMiles) {
-        data.push({
-          jobId: job.id,
-          tradespersonId,
-          creditCost: job.leadFeeCredits,
-          distanceMiles: Math.round(dist * 10) / 10,
-          expiresAt,
-        });
-      }
+    const jobs = (
+      await this.prisma.job.findMany({
+        where: {
+          status: 'ACTIVE',
+          expiresAt: { gt: new Date() },
+          homeownerId: { not: tradespersonId },
+          latitude: { not: null },
+          longitude: { not: null },
+          OR: [
+            { tradeSlug: { in: tradeSlugs } },
+            { serviceSlug: { in: serviceSlugs } },
+          ],
+          leads: { none: { tradespersonId } },
+        },
+        select: {
+          id: true,
+          tradeSlug: true,
+          latitude: true,
+          longitude: true,
+          leadFeeCredits: true,
+        },
+      })
+    )
+      .map((job) => ({
+        ...job,
+        dist: haversineMiles(
+          job.latitude!,
+          job.longitude!,
+          latitude,
+          longitude,
+        ),
+        exact: tradeSlugs.includes(job.tradeSlug),
+      }))
+      .filter((job) => job.dist <= profile.workRadiusMiles);
+
+    // Related jobs only go out while the job is short of verified exact-trade matches.
+    const related = jobs.filter((j) => !j.exact).map((j) => j.id);
+    const verifiedByJob = new Map<string, number>();
+    if (related.length) {
+      const counts = await this.prisma.lead.groupBy({
+        by: ['jobId'],
+        where: {
+          jobId: { in: related },
+          matchType: 'TRADE',
+          tradesperson: {
+            tradespersonProfile: { verificationStatus: 'APPROVED' },
+          },
+        },
+        _count: true,
+      });
+      for (const c of counts) verifiedByJob.set(c.jobId, c._count);
     }
+
+    const expiresAt = new Date(Date.now() + LEAD_RESPONSE_DAYS * DAY_MS);
+    const data: Prisma.LeadCreateManyInput[] = jobs
+      .filter(
+        (j) => j.exact || (verifiedByJob.get(j.id) ?? 0) < TRADE_MATCH_TARGET,
+      )
+      .map((j) => ({
+        jobId: j.id,
+        tradespersonId,
+        creditCost: j.leadFeeCredits,
+        distanceMiles: Math.round(j.dist * 10) / 10,
+        matchType: j.exact ? 'TRADE' : 'SERVICE',
+        expiresAt,
+      }));
     if (data.length === 0) return 0;
     const { count } = await this.prisma.lead.createMany({
       data,
@@ -435,7 +559,10 @@ export class JobsService {
           jobNumber: true,
           title: true,
           status: true,
+          tradeSlug: true,
           serviceSlug: true,
+          trade: refSelect,
+          service: refSelect,
           postcode: true,
           placeName: true,
           createdAt: true,
@@ -450,7 +577,10 @@ export class JobsService {
         jobNumber: j.jobNumber,
         title: j.title,
         status: j.status,
+        tradeSlug: j.tradeSlug,
         serviceSlug: j.serviceSlug,
+        trade: j.trade,
+        service: j.service,
         postcode: j.postcode,
         placeName: j.placeName,
         interestedCount: j.leads.filter((l) => l.status === 'INTERESTED')
@@ -467,6 +597,7 @@ export class JobsService {
   async getOwnedJob(idOrNumber: string, homeownerId: string) {
     const job = await this.prisma.job.findUnique({
       where: jobWhere(idOrNumber),
+      include: { trade: refSelect, service: refSelect },
     });
     if (!job) throw new NotFoundException('Job not found');
     if (job.homeownerId !== homeownerId)
@@ -480,6 +611,8 @@ export class JobsService {
     const job = await this.prisma.job.findUniqueOrThrow({
       where: { id: base.id },
       include: {
+        trade: refSelect,
+        service: refSelect,
         attachments: { orderBy: { createdAt: 'asc' } },
         quotes: true,
         conversations: { select: { id: true, tradespersonId: true } },
@@ -512,6 +645,9 @@ export class JobsService {
                     avgRating: true,
                     reviewCount: true,
                     verificationStatus: true,
+                    trades: {
+                      select: { trade: { select: tradeWithServiceSelect } },
+                    },
                   },
                 },
               },
@@ -527,8 +663,10 @@ export class JobsService {
       jobNumber: job.jobNumber,
       title: job.title,
       description: job.description,
-      serviceSlug: job.serviceSlug,
       tradeSlug: job.tradeSlug,
+      serviceSlug: job.serviceSlug,
+      trade: job.trade,
+      service: job.service,
       postcode: job.postcode,
       placeName: job.placeName,
       status: job.status,
@@ -568,9 +706,15 @@ export class JobsService {
         const quote = job.quotes.find(
           (q) => q.tradespersonId === lead.tradespersonId,
         );
+        const trades = toTradesWithService(
+          profile?.trades.map((t) => t.trade) ?? [],
+        );
+        const offersJobTrade = trades.some((t) => t.slug === job.tradeSlug);
         return {
           leadId: lead.id,
           leadStatus: lead.status,
+          matchType: lead.matchType,
+          offersJobTrade,
           invited: lead.invited,
           interestMessage: lead.interestMessage,
           interestedAt: lead.interestedAt,
@@ -589,6 +733,8 @@ export class JobsService {
             avgRating: profile?.avgRating ?? 0,
             reviewCount: profile?.reviewCount ?? 0,
             verified: profile?.verificationStatus === 'APPROVED',
+            trades,
+            offersJobTrade,
             // Contact details are only exchanged once shortlisted (MyBuilder rule).
             phone: contactShared ? tp.phone : null,
             email: contactShared ? tp.email : null,

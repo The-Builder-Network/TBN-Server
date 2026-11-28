@@ -36,6 +36,8 @@ const ARCHIVED: LeadStatus[] = [
 const leadInclude = {
   job: {
     include: {
+      trade: { select: { slug: true, name: true } },
+      service: { select: { slug: true, name: true } },
       attachments: { orderBy: { createdAt: 'asc' as const } },
       homeowner: { select: { id: true, name: true, email: true, phone: true } },
     },
@@ -104,6 +106,11 @@ export class LeadsService {
     return {
       id: lead.id,
       status: expired && lead.status === 'AVAILABLE' ? 'EXPIRED' : lead.status,
+      matchType: lead.matchType,
+      tradeSlug: job.tradeSlug,
+      serviceSlug: job.serviceSlug,
+      trade: job.trade,
+      service: job.service,
       creditCost: lead.creditCost,
       creditsReserved: lead.creditsReserved,
       creditsCharged: lead.creditsCharged,
@@ -131,8 +138,10 @@ export class LeadsService {
         description: opts.detail
           ? job.description
           : job.description.slice(0, 280),
-        serviceSlug: job.serviceSlug,
         tradeSlug: job.tradeSlug,
+        serviceSlug: job.serviceSlug,
+        trade: job.trade,
+        service: job.service,
         status: job.status,
         placeName: job.placeName,
         postcodeDistrict: job.postcodeDistrict,
@@ -193,6 +202,7 @@ export class LeadsService {
     const {
       tab = 'new',
       serviceSlug,
+      tradeSlug,
       maxDistanceMiles,
       sort = 'createdAt',
       order = 'desc',
@@ -204,6 +214,7 @@ export class LeadsService {
       AND: [
         this.tabWhere(tab),
         serviceSlug ? { job: { serviceSlug } } : {},
+        tradeSlug ? { job: { tradeSlug } } : {},
         maxDistanceMiles
           ? {
               OR: [

@@ -51,15 +51,17 @@ export class CreateJobDto {
   @MaxLength(5000)
   description!: string;
 
+  /** The trade the homeowner picked; the job's service is derived from it. */
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  serviceSlug!: string;
+  tradeSlug!: string;
 
+  /** Optional; if sent it must match the trade's service. */
   @IsOptional()
   @IsString()
   @MaxLength(100)
-  tradeSlug?: string;
+  serviceSlug?: string;
 
   @IsString()
   @IsNotEmpty()
