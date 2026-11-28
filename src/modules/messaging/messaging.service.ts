@@ -32,7 +32,9 @@ export class MessagingService {
     const conversation = await this.prisma.conversation.findUnique({
       where: { id: conversationId },
       include: {
-        job: { select: { id: true, title: true, status: true } },
+        job: {
+          select: { id: true, title: true, status: true, tradeSlug: true },
+        },
         homeowner: { select: otherPartySelect },
         tradesperson: { select: otherPartySelect },
       },
@@ -89,7 +91,9 @@ export class MessagingService {
       orderBy: { updatedAt: 'desc' },
       take: 200,
       include: {
-        job: { select: { id: true, title: true, status: true } },
+        job: {
+          select: { id: true, title: true, status: true, tradeSlug: true },
+        },
         homeowner: { select: otherPartySelect },
         tradesperson: { select: otherPartySelect },
         messages: {
