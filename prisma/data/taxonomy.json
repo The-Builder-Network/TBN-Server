@@ -1,0 +1,4599 @@
+{
+  "version": 2,
+  "services": [
+    {
+      "slug": "access-and-accessibility-specialist",
+      "name": "Access & Accessibility Specialist",
+      "sortOrder": 1
+    },
+    {
+      "slug": "acoustic-and-sound-specialist",
+      "name": "Acoustic & Sound Specialist",
+      "sortOrder": 2
+    },
+    {
+      "slug": "air-conditioning-and-hvac",
+      "name": "Air Conditioning & HVAC",
+      "sortOrder": 3
+    },
+    {
+      "slug": "alarm-cctv-and-security",
+      "name": "Alarm, CCTV & Security",
+      "sortOrder": 4
+    },
+    {
+      "slug": "appliance-engineer",
+      "name": "Appliance Engineer",
+      "sortOrder": 5
+    },
+    {
+      "slug": "architect-and-architectural-services",
+      "name": "Architect & Architectural Services",
+      "sortOrder": 6
+    },
+    {
+      "slug": "asbestos-specialist",
+      "name": "Asbestos Specialist",
+      "sortOrder": 7
+    },
+    {
+      "slug": "basement-and-cellar-specialist",
+      "name": "Basement & Cellar Specialist",
+      "sortOrder": 8
+    },
+    {
+      "slug": "bathroom-specialist",
+      "name": "Bathroom Specialist",
+      "sortOrder": 9
+    },
+    {
+      "slug": "bim-and-digital-construction",
+      "name": "BIM & Digital Construction",
+      "sortOrder": 10
+    },
+    {
+      "slug": "bricklayer-and-mason",
+      "name": "Bricklayer & Mason",
+      "sortOrder": 11
+    },
+    {
+      "slug": "builder-and-general-contractor",
+      "name": "Builder & General Contractor",
+      "sortOrder": 12
+    },
+    {
+      "slug": "building-control-and-compliance",
+      "name": "Building Control & Compliance",
+      "sortOrder": 13
+    },
+    {
+      "slug": "building-services",
+      "name": "Building Services",
+      "sortOrder": 14
+    },
+    {
+      "slug": "carpenter-and-joiner",
+      "name": "Carpenter & Joiner",
+      "sortOrder": 15
+    },
+    {
+      "slug": "ceiling-specialist",
+      "name": "Ceiling Specialist",
+      "sortOrder": 16
+    },
+    {
+      "slug": "chimney-and-fireplace-specialist",
+      "name": "Chimney & Fireplace Specialist",
+      "sortOrder": 17
+    },
+    {
+      "slug": "civil-works-contractor",
+      "name": "Civil Works Contractor",
+      "sortOrder": 18
+    },
+    {
+      "slug": "cladding-and-fa-ade-specialist",
+      "name": "Cladding & Façade Specialist",
+      "sortOrder": 19
+    },
+    {
+      "slug": "cleaner",
+      "name": "Cleaner",
+      "sortOrder": 20
+    },
+    {
+      "slug": "concrete-specialist",
+      "name": "Concrete Specialist",
+      "sortOrder": 21
+    },
+    {
+      "slug": "conservation-and-heritage",
+      "name": "Conservation & Heritage",
+      "sortOrder": 22
+    },
+    {
+      "slug": "construction-management",
+      "name": "Construction Management",
+      "sortOrder": 23
+    },
+    {
+      "slug": "damp-and-waterproofing",
+      "name": "Damp & Waterproofing",
+      "sortOrder": 24
+    },
+    {
+      "slug": "demolition",
+      "name": "Demolition",
+      "sortOrder": 25
+    },
+    {
+      "slug": "drainage-and-sewer",
+      "name": "Drainage & Sewer",
+      "sortOrder": 26
+    },
+    {
+      "slug": "driveway-and-paving",
+      "name": "Driveway & Paving",
+      "sortOrder": 27
+    },
+    {
+      "slug": "dry-lining-and-drywall",
+      "name": "Dry Lining & Drywall",
+      "sortOrder": 28
+    },
+    {
+      "slug": "electrician",
+      "name": "Electrician",
+      "sortOrder": 29
+    },
+    {
+      "slug": "energy-and-sustainability",
+      "name": "Energy & Sustainability",
+      "sortOrder": 30
+    },
+    {
+      "slug": "engineer",
+      "name": "Engineer",
+      "sortOrder": 31
+    },
+    {
+      "slug": "excavation-and-earthworks",
+      "name": "Excavation & Earthworks",
+      "sortOrder": 32
+    },
+    {
+      "slug": "fencing-and-gates",
+      "name": "Fencing & Gates",
+      "sortOrder": 33
+    },
+    {
+      "slug": "fire-safety",
+      "name": "Fire Safety",
+      "sortOrder": 34
+    },
+    {
+      "slug": "flooring",
+      "name": "Flooring",
+      "sortOrder": 35
+    },
+    {
+      "slug": "foundation-and-piling",
+      "name": "Foundation & Piling",
+      "sortOrder": 36
+    },
+    {
+      "slug": "furniture-and-cabinetry",
+      "name": "Furniture & Cabinetry",
+      "sortOrder": 37
+    },
+    {
+      "slug": "garage-and-garage-doors",
+      "name": "Garage & Garage Doors",
+      "sortOrder": 38
+    },
+    {
+      "slug": "gardener-and-grounds-maintenance",
+      "name": "Gardener & Grounds Maintenance",
+      "sortOrder": 39
+    },
+    {
+      "slug": "gas-engineer",
+      "name": "Gas Engineer",
+      "sortOrder": 40
+    },
+    {
+      "slug": "glazing-and-glass",
+      "name": "Glazing & Glass",
+      "sortOrder": 41
+    },
+    {
+      "slug": "groundworker",
+      "name": "Groundworker",
+      "sortOrder": 42
+    },
+    {
+      "slug": "guttering-and-rainwater",
+      "name": "Guttering & Rainwater",
+      "sortOrder": 43
+    },
+    {
+      "slug": "handyman",
+      "name": "Handyman",
+      "sortOrder": 44
+    },
+    {
+      "slug": "heating",
+      "name": "Heating",
+      "sortOrder": 45
+    },
+    {
+      "slug": "highway-and-road-works",
+      "name": "Highway & Road Works",
+      "sortOrder": 46
+    },
+    {
+      "slug": "hmo-and-landlord-compliance",
+      "name": "HMO & Landlord Compliance",
+      "sortOrder": 47
+    },
+    {
+      "slug": "home-automation",
+      "name": "Home Automation",
+      "sortOrder": 48
+    },
+    {
+      "slug": "insulation",
+      "name": "Insulation",
+      "sortOrder": 49
+    },
+    {
+      "slug": "interior-designer",
+      "name": "Interior Designer",
+      "sortOrder": 50
+    },
+    {
+      "slug": "interior-fit-out",
+      "name": "Interior Fit-Out",
+      "sortOrder": 51
+    },
+    {
+      "slug": "irrigation",
+      "name": "Irrigation",
+      "sortOrder": 52
+    },
+    {
+      "slug": "joiner",
+      "name": "Joiner",
+      "sortOrder": 53
+    },
+    {
+      "slug": "kitchen-specialist",
+      "name": "Kitchen Specialist",
+      "sortOrder": 54
+    },
+    {
+      "slug": "land-and-development",
+      "name": "Land & Development",
+      "sortOrder": 55
+    },
+    {
+      "slug": "landscape-architect-and-designer",
+      "name": "Landscape Architect & Designer",
+      "sortOrder": 56
+    },
+    {
+      "slug": "landscaper",
+      "name": "Landscaper",
+      "sortOrder": 57
+    },
+    {
+      "slug": "leak-detection",
+      "name": "Leak Detection",
+      "sortOrder": 58
+    },
+    {
+      "slug": "lift-and-elevator",
+      "name": "Lift & Elevator",
+      "sortOrder": 59
+    },
+    {
+      "slug": "lighting",
+      "name": "Lighting",
+      "sortOrder": 60
+    },
+    {
+      "slug": "locksmith",
+      "name": "Locksmith",
+      "sortOrder": 61
+    },
+    {
+      "slug": "loft-conversion",
+      "name": "Loft Conversion",
+      "sortOrder": 62
+    },
+    {
+      "slug": "maintenance-and-property-maintenance",
+      "name": "Maintenance & Property Maintenance",
+      "sortOrder": 63
+    },
+    {
+      "slug": "mep-contractor",
+      "name": "MEP Contractor",
+      "sortOrder": 64
+    },
+    {
+      "slug": "metal-fabrication-and-steelwork",
+      "name": "Metal Fabrication & Steelwork",
+      "sortOrder": 65
+    },
+    {
+      "slug": "mould-remediation",
+      "name": "Mould Remediation",
+      "sortOrder": 66
+    },
+    {
+      "slug": "moving-services",
+      "name": "Moving Services",
+      "sortOrder": 67
+    },
+    {
+      "slug": "network-and-data-cabling",
+      "name": "Network & Data Cabling",
+      "sortOrder": 68
+    },
+    {
+      "slug": "new-build-contractor",
+      "name": "New Build Contractor",
+      "sortOrder": 69
+    },
+    {
+      "slug": "noise-and-vibration",
+      "name": "Noise & Vibration",
+      "sortOrder": 70
+    },
+    {
+      "slug": "oil-heating",
+      "name": "Oil Heating",
+      "sortOrder": 71
+    },
+    {
+      "slug": "outdoor-buildings",
+      "name": "Outdoor Buildings",
+      "sortOrder": 72
+    },
+    {
+      "slug": "painter-and-decorator",
+      "name": "Painter & Decorator",
+      "sortOrder": 73
+    },
+    {
+      "slug": "party-wall",
+      "name": "Party Wall",
+      "sortOrder": 74
+    },
+    {
+      "slug": "pest-control",
+      "name": "Pest Control",
+      "sortOrder": 75
+    },
+    {
+      "slug": "planning-and-development",
+      "name": "Planning & Development",
+      "sortOrder": 76
+    },
+    {
+      "slug": "plant-and-machinery",
+      "name": "Plant & Machinery",
+      "sortOrder": 77
+    },
+    {
+      "slug": "plasterer-and-renderer",
+      "name": "Plasterer & Renderer",
+      "sortOrder": 78
+    },
+    {
+      "slug": "plumber",
+      "name": "Plumber",
+      "sortOrder": 79
+    },
+    {
+      "slug": "pool-and-spa",
+      "name": "Pool & Spa",
+      "sortOrder": 80
+    },
+    {
+      "slug": "property-management",
+      "name": "Property Management",
+      "sortOrder": 81
+    },
+    {
+      "slug": "property-restoration",
+      "name": "Property Restoration",
+      "sortOrder": 82
+    },
+    {
+      "slug": "quality-assurance-and-inspection",
+      "name": "Quality Assurance & Inspection",
+      "sortOrder": 83
+    },
+    {
+      "slug": "refrigeration",
+      "name": "Refrigeration",
+      "sortOrder": 84
+    },
+    {
+      "slug": "renewable-energy",
+      "name": "Renewable Energy",
+      "sortOrder": 85
+    },
+    {
+      "slug": "restoration-and-refurbishment",
+      "name": "Restoration & Refurbishment",
+      "sortOrder": 86
+    },
+    {
+      "slug": "roofer",
+      "name": "Roofer",
+      "sortOrder": 87
+    },
+    {
+      "slug": "scaffolding",
+      "name": "Scaffolding",
+      "sortOrder": 88
+    },
+    {
+      "slug": "septic-and-sewage-systems",
+      "name": "Septic & Sewage Systems",
+      "sortOrder": 89
+    },
+    {
+      "slug": "site-investigation",
+      "name": "Site Investigation",
+      "sortOrder": 90
+    },
+    {
+      "slug": "solar-energy",
+      "name": "Solar Energy",
+      "sortOrder": 91
+    },
+    {
+      "slug": "steelwork",
+      "name": "Steelwork",
+      "sortOrder": 92
+    },
+    {
+      "slug": "stonemason",
+      "name": "Stonemason",
+      "sortOrder": 93
+    },
+    {
+      "slug": "surveyor",
+      "name": "Surveyor",
+      "sortOrder": 94
+    },
+    {
+      "slug": "temporary-works",
+      "name": "Temporary Works",
+      "sortOrder": 95
+    },
+    {
+      "slug": "tiler",
+      "name": "Tiler",
+      "sortOrder": 96
+    },
+    {
+      "slug": "timber-specialist",
+      "name": "Timber Specialist",
+      "sortOrder": 97
+    },
+    {
+      "slug": "traffic-and-transport",
+      "name": "Traffic & Transport",
+      "sortOrder": 98
+    },
+    {
+      "slug": "tree-and-arboricultural",
+      "name": "Tree & Arboricultural",
+      "sortOrder": 99
+    },
+    {
+      "slug": "tv-satellite-and-aerial",
+      "name": "TV, Satellite & Aerial",
+      "sortOrder": 100
+    },
+    {
+      "slug": "underfloor-heating",
+      "name": "Underfloor Heating",
+      "sortOrder": 101
+    },
+    {
+      "slug": "utilities",
+      "name": "Utilities",
+      "sortOrder": 102
+    },
+    {
+      "slug": "ventilation",
+      "name": "Ventilation",
+      "sortOrder": 103
+    },
+    {
+      "slug": "wall-and-partition",
+      "name": "Wall & Partition",
+      "sortOrder": 104
+    },
+    {
+      "slug": "waste-management-and-clearance",
+      "name": "Waste Management & Clearance",
+      "sortOrder": 105
+    },
+    {
+      "slug": "water-treatment",
+      "name": "Water Treatment",
+      "sortOrder": 106
+    },
+    {
+      "slug": "welder-and-fabricator",
+      "name": "Welder & Fabricator",
+      "sortOrder": 107
+    },
+    {
+      "slug": "windows-doors-and-conservatories",
+      "name": "Windows, Doors & Conservatories",
+      "sortOrder": 108
+    },
+    {
+      "slug": "wood-treatment",
+      "name": "Wood Treatment",
+      "sortOrder": 109
+    },
+    {
+      "slug": "x-ray-and-non-destructive-testing",
+      "name": "X-Ray & Non-Destructive Testing",
+      "sortOrder": 110
+    },
+    {
+      "slug": "yard-grounds-and-site-clearance",
+      "name": "Yard, Grounds & Site Clearance",
+      "sortOrder": 111
+    },
+    {
+      "slug": "zinc-lead-and-metal-roofing",
+      "name": "Zinc, Lead & Metal Roofing",
+      "sortOrder": 112
+    }
+  ],
+  "trades": [
+    {
+      "slug": "access-consultant",
+      "name": "Access Consultant",
+      "serviceSlug": "access-and-accessibility-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "accessibility-auditor",
+      "name": "Accessibility Auditor",
+      "serviceSlug": "access-and-accessibility-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "accessible-bathroom-installer",
+      "name": "Accessible Bathroom Installer",
+      "serviceSlug": "access-and-accessibility-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "accessible-kitchen-installer",
+      "name": "Accessible Kitchen Installer",
+      "serviceSlug": "access-and-accessibility-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "disabled-adaptation-contractor",
+      "name": "Disabled Adaptation Contractor",
+      "serviceSlug": "access-and-accessibility-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "ramp-installer",
+      "name": "Ramp Installer",
+      "serviceSlug": "access-and-accessibility-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "stairlift-installer",
+      "name": "Stairlift Installer",
+      "serviceSlug": "access-and-accessibility-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "acoustic-consultant",
+      "name": "Acoustic Consultant",
+      "serviceSlug": "acoustic-and-sound-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "acoustic-engineer",
+      "name": "Acoustic Engineer",
+      "serviceSlug": "acoustic-and-sound-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "noise-assessment-consultant",
+      "name": "Noise Assessment Consultant",
+      "serviceSlug": "acoustic-and-sound-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "sound-insulation-installer",
+      "name": "Sound Insulation Installer",
+      "serviceSlug": "acoustic-and-sound-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "sound-testing-specialist",
+      "name": "Sound Testing Specialist",
+      "serviceSlug": "acoustic-and-sound-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "air-conditioning-engineer",
+      "name": "Air Conditioning Engineer",
+      "serviceSlug": "air-conditioning-and-hvac",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "air-conditioning-installer",
+      "name": "Air Conditioning Installer",
+      "serviceSlug": "air-conditioning-and-hvac",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "heat-recovery-ventilation-designer",
+      "name": "Heat Recovery Ventilation Designer",
+      "serviceSlug": "air-conditioning-and-hvac",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "hvac-contractor",
+      "name": "HVAC Contractor",
+      "serviceSlug": "air-conditioning-and-hvac",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "hvac-designer",
+      "name": "HVAC Designer",
+      "serviceSlug": "air-conditioning-and-hvac",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "ventilation-engineer",
+      "name": "Ventilation Engineer",
+      "serviceSlug": "air-conditioning-and-hvac",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "access-control-installer",
+      "name": "Access Control Installer",
+      "serviceSlug": "alarm-cctv-and-security",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "alarm-engineer",
+      "name": "Alarm Engineer",
+      "serviceSlug": "alarm-cctv-and-security",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "cctv-installer",
+      "name": "CCTV Installer",
+      "serviceSlug": "alarm-cctv-and-security",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "door-entry-installer",
+      "name": "Door Entry Installer",
+      "serviceSlug": "alarm-cctv-and-security",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "security-consultant",
+      "name": "Security Consultant",
+      "serviceSlug": "alarm-cctv-and-security",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "security-system-engineer",
+      "name": "Security System Engineer",
+      "serviceSlug": "alarm-cctv-and-security",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "dishwasher-engineer",
+      "name": "Dishwasher Engineer",
+      "serviceSlug": "appliance-engineer",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "electric-cooker-engineer",
+      "name": "Electric Cooker Engineer",
+      "serviceSlug": "appliance-engineer",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "fridge-engineer",
+      "name": "Fridge Engineer",
+      "serviceSlug": "appliance-engineer",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "oven-repair-engineer",
+      "name": "Oven Repair Engineer",
+      "serviceSlug": "appliance-engineer",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "washing-machine-engineer",
+      "name": "Washing Machine Engineer",
+      "serviceSlug": "appliance-engineer",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "architect",
+      "name": "Architect",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "architectural-consultant",
+      "name": "Architectural Consultant",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "architectural-designer",
+      "name": "Architectural Designer",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "architectural-technician",
+      "name": "Architectural Technician",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "architectural-technologist",
+      "name": "Architectural Technologist",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "commercial-architect",
+      "name": "Commercial Architect",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "conservation-architect",
+      "name": "Conservation Architect",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "interior-architect",
+      "name": "Interior Architect",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "residential-architect",
+      "name": "Residential Architect",
+      "serviceSlug": "architect-and-architectural-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "asbestos-consultant",
+      "name": "Asbestos Consultant",
+      "serviceSlug": "asbestos-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "asbestos-management-surveyor",
+      "name": "Asbestos Management Surveyor",
+      "serviceSlug": "asbestos-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "asbestos-removal-contractor",
+      "name": "Asbestos Removal Contractor",
+      "serviceSlug": "asbestos-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "asbestos-sampling-specialist",
+      "name": "Asbestos Sampling Specialist",
+      "serviceSlug": "asbestos-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "asbestos-surveyor",
+      "name": "Asbestos Surveyor",
+      "serviceSlug": "asbestos-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "basement-conversion-contractor",
+      "name": "Basement Conversion Contractor",
+      "serviceSlug": "basement-and-cellar-specialist",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "basement-waterproofing-specialist",
+      "name": "Basement Waterproofing Specialist",
+      "serviceSlug": "basement-and-cellar-specialist",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "cellar-conversion-contractor",
+      "name": "Cellar Conversion Contractor",
+      "serviceSlug": "basement-and-cellar-specialist",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "tanking-specialist",
+      "name": "Tanking Specialist",
+      "serviceSlug": "basement-and-cellar-specialist",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "bathroom-designer",
+      "name": "Bathroom Designer",
+      "serviceSlug": "bathroom-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "bathroom-fitter",
+      "name": "Bathroom Fitter",
+      "serviceSlug": "bathroom-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "bathroom-renovation-contractor",
+      "name": "Bathroom Renovation Contractor",
+      "serviceSlug": "bathroom-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "shower-installer",
+      "name": "Shower Installer",
+      "serviceSlug": "bathroom-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "wet-room-installer",
+      "name": "Wet Room Installer",
+      "serviceSlug": "bathroom-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "bim-coordinator",
+      "name": "BIM Coordinator",
+      "serviceSlug": "bim-and-digital-construction",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "bim-manager",
+      "name": "BIM Manager",
+      "serviceSlug": "bim-and-digital-construction",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "bim-modeller",
+      "name": "BIM Modeller",
+      "serviceSlug": "bim-and-digital-construction",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "cad-technician",
+      "name": "CAD Technician",
+      "serviceSlug": "bim-and-digital-construction",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "digital-construction-manager",
+      "name": "Digital Construction Manager",
+      "serviceSlug": "bim-and-digital-construction",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "revit-technician",
+      "name": "Revit Technician",
+      "serviceSlug": "bim-and-digital-construction",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "blockwork-contractor",
+      "name": "Blockwork Contractor",
+      "serviceSlug": "bricklayer-and-mason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "brick-repair-specialist",
+      "name": "Brick Repair Specialist",
+      "serviceSlug": "bricklayer-and-mason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "bricklayer",
+      "name": "Bricklayer",
+      "serviceSlug": "bricklayer-and-mason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "repointing-specialist",
+      "name": "Repointing Specialist",
+      "serviceSlug": "bricklayer-and-mason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "stone-wall-builder",
+      "name": "Stone Wall Builder",
+      "serviceSlug": "bricklayer-and-mason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-builder",
+      "name": "Commercial Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "custom-home-builder",
+      "name": "Custom Home Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "extension-builder",
+      "name": "Extension Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "general-builder",
+      "name": "General Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "industrial-builder",
+      "name": "Industrial Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "new-build-contractor",
+      "name": "New Build Contractor",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "renovation-builder",
+      "name": "Renovation Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "residential-builder",
+      "name": "Residential Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "roof-extension-builder",
+      "name": "Roof Extension Builder",
+      "serviceSlug": "builder-and-general-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "building-control-consultant",
+      "name": "Building Control Consultant",
+      "serviceSlug": "building-control-and-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-regulations-consultant",
+      "name": "Building Regulations Consultant",
+      "serviceSlug": "building-control-and-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-safety-consultant",
+      "name": "Building Safety Consultant",
+      "serviceSlug": "building-control-and-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "registered-building-control-approver",
+      "name": "Registered Building Control Approver",
+      "serviceSlug": "building-control-and-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "registered-building-inspector",
+      "name": "Registered Building Inspector",
+      "serviceSlug": "building-control-and-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-services-consultant",
+      "name": "Building Services Consultant",
+      "serviceSlug": "building-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-services-contractor",
+      "name": "Building Services Contractor",
+      "serviceSlug": "building-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-services-engineer",
+      "name": "Building Services Engineer",
+      "serviceSlug": "building-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "facilities-engineer",
+      "name": "Facilities Engineer",
+      "serviceSlug": "building-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "mep-consultant",
+      "name": "MEP Consultant",
+      "serviceSlug": "building-services",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "built-in-cabinetry-carpenter",
+      "name": "Built-in Cabinetry Carpenter",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "carpenter",
+      "name": "Carpenter",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "first-fix-carpenter",
+      "name": "First Fix Carpenter",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "internal-door-hanger",
+      "name": "Internal Door Hanger",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "joiner",
+      "name": "Joiner",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "kitchen-carpenter",
+      "name": "Kitchen Carpenter",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "second-fix-carpenter",
+      "name": "Second Fix Carpenter",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "staircase-carpenter",
+      "name": "Staircase Carpenter",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "timber-frame-carpenter",
+      "name": "Timber Frame Carpenter",
+      "serviceSlug": "carpenter-and-joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "acoustic-ceiling-installer",
+      "name": "Acoustic Ceiling Installer",
+      "serviceSlug": "ceiling-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "false-ceiling-installer",
+      "name": "False Ceiling Installer",
+      "serviceSlug": "ceiling-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "metal-ceiling-installer",
+      "name": "Metal Ceiling Installer",
+      "serviceSlug": "ceiling-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "suspended-ceiling-installer",
+      "name": "Suspended Ceiling Installer",
+      "serviceSlug": "ceiling-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "chimney-builder",
+      "name": "Chimney Builder",
+      "serviceSlug": "chimney-and-fireplace-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "chimney-repair-specialist",
+      "name": "Chimney Repair Specialist",
+      "serviceSlug": "chimney-and-fireplace-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "chimney-sweep",
+      "name": "Chimney Sweep",
+      "serviceSlug": "chimney-and-fireplace-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "fireplace-installer",
+      "name": "Fireplace Installer",
+      "serviceSlug": "chimney-and-fireplace-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "flue-installer",
+      "name": "Flue Installer",
+      "serviceSlug": "chimney-and-fireplace-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "stove-installer",
+      "name": "Stove Installer",
+      "serviceSlug": "chimney-and-fireplace-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "civil-drainage-contractor",
+      "name": "Civil Drainage Contractor",
+      "serviceSlug": "civil-works-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "civil-engineering-contractor",
+      "name": "Civil Engineering Contractor",
+      "serviceSlug": "civil-works-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "concrete-works-contractor",
+      "name": "Concrete Works Contractor",
+      "serviceSlug": "civil-works-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "infrastructure-contractor",
+      "name": "Infrastructure Contractor",
+      "serviceSlug": "civil-works-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "roadworks-contractor",
+      "name": "Roadworks Contractor",
+      "serviceSlug": "civil-works-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "section-278-highway-works-contractor",
+      "name": "Section 278 Highway Works Contractor",
+      "serviceSlug": "civil-works-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "aluminium-cladding-installer",
+      "name": "Aluminium Cladding Installer",
+      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "cladding-contractor",
+      "name": "Cladding Contractor",
+      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "curtain-walling-specialist",
+      "name": "Curtain Walling Specialist",
+      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fa-ade-consultant",
+      "name": "Façade Consultant",
+      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fa-ade-installer",
+      "name": "Façade Installer",
+      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "rainscreen-cladding-installer",
+      "name": "Rainscreen Cladding Installer",
+      "serviceSlug": "cladding-and-fa-ade-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "after-builders-cleaner",
+      "name": "After-Builders Cleaner",
+      "serviceSlug": "cleaner",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "carpet-cleaner",
+      "name": "Carpet Cleaner",
+      "serviceSlug": "cleaner",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "commercial-cleaner",
+      "name": "Commercial Cleaner",
+      "serviceSlug": "cleaner",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "construction-site-cleaner",
+      "name": "Construction Site Cleaner",
+      "serviceSlug": "cleaner",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "domestic-cleaner",
+      "name": "Domestic Cleaner",
+      "serviceSlug": "cleaner",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "window-cleaner",
+      "name": "Window Cleaner",
+      "serviceSlug": "cleaner",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "concrete-contractor",
+      "name": "Concrete Contractor",
+      "serviceSlug": "concrete-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "concrete-cutting-specialist",
+      "name": "Concrete Cutting Specialist",
+      "serviceSlug": "concrete-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "concrete-pumping-contractor",
+      "name": "Concrete Pumping Contractor",
+      "serviceSlug": "concrete-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "concrete-repair-specialist",
+      "name": "Concrete Repair Specialist",
+      "serviceSlug": "concrete-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "reinforced-concrete-contractor",
+      "name": "Reinforced Concrete Contractor",
+      "serviceSlug": "concrete-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "structural-screed-contractor",
+      "name": "Structural Screed Contractor",
+      "serviceSlug": "concrete-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "conservation-contractor",
+      "name": "Conservation Contractor",
+      "serviceSlug": "conservation-and-heritage",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "heritage-builder",
+      "name": "Heritage Builder",
+      "serviceSlug": "conservation-and-heritage",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "heritage-consultant",
+      "name": "Heritage Consultant",
+      "serviceSlug": "conservation-and-heritage",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "listed-building-consultant",
+      "name": "Listed Building Consultant",
+      "serviceSlug": "conservation-and-heritage",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "restoration-specialist",
+      "name": "Restoration Specialist",
+      "serviceSlug": "conservation-and-heritage",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "construction-manager",
+      "name": "Construction Manager",
+      "serviceSlug": "construction-management",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "contracts-manager",
+      "name": "Contracts Manager",
+      "serviceSlug": "construction-management",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "project-director",
+      "name": "Project Director",
+      "serviceSlug": "construction-management",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "project-manager",
+      "name": "Project Manager",
+      "serviceSlug": "construction-management",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "site-manager",
+      "name": "Site Manager",
+      "serviceSlug": "construction-management",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "site-supervisor",
+      "name": "Site Supervisor",
+      "serviceSlug": "construction-management",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "damp-investigation-specialist",
+      "name": "Damp Investigation Specialist",
+      "serviceSlug": "damp-and-waterproofing",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "damp-proofing-contractor",
+      "name": "Damp Proofing Contractor",
+      "serviceSlug": "damp-and-waterproofing",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "damp-surveyor",
+      "name": "Damp Surveyor",
+      "serviceSlug": "damp-and-waterproofing",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "mould-treatment-specialist",
+      "name": "Mould Treatment Specialist",
+      "serviceSlug": "damp-and-waterproofing",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "rising-damp-specialist",
+      "name": "Rising Damp Specialist",
+      "serviceSlug": "damp-and-waterproofing",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "waterproofing-contractor",
+      "name": "Waterproofing Contractor",
+      "serviceSlug": "damp-and-waterproofing",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "controlled-demolition-contractor",
+      "name": "Controlled Demolition Contractor",
+      "serviceSlug": "demolition",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "demolition-contractor",
+      "name": "Demolition Contractor",
+      "serviceSlug": "demolition",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "interior-strip-out-contractor",
+      "name": "Interior Strip-Out Contractor",
+      "serviceSlug": "demolition",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "post-demolition-clearance-contractor",
+      "name": "Post-Demolition Clearance Contractor",
+      "serviceSlug": "demolition",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "soft-strip-contractor",
+      "name": "Soft Strip Contractor",
+      "serviceSlug": "demolition",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "cctv-drain-survey-specialist",
+      "name": "CCTV Drain Survey Specialist",
+      "serviceSlug": "drainage-and-sewer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "drain-cleaner",
+      "name": "Drain Cleaner",
+      "serviceSlug": "drainage-and-sewer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "drainage-contractor",
+      "name": "Drainage Contractor",
+      "serviceSlug": "drainage-and-sewer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "drainage-engineer",
+      "name": "Drainage Engineer",
+      "serviceSlug": "drainage-and-sewer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "drainage-surveyor",
+      "name": "Drainage Surveyor",
+      "serviceSlug": "drainage-and-sewer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "sewer-repair-specialist",
+      "name": "Sewer Repair Specialist",
+      "serviceSlug": "drainage-and-sewer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "asphalt-contractor",
+      "name": "Asphalt Contractor",
+      "serviceSlug": "driveway-and-paving",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "block-paving-contractor",
+      "name": "Block Paving Contractor",
+      "serviceSlug": "driveway-and-paving",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "driveway-contractor",
+      "name": "Driveway Contractor",
+      "serviceSlug": "driveway-and-paving",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "patio-installer",
+      "name": "Patio Installer",
+      "serviceSlug": "driveway-and-paving",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "resin-driveway-installer",
+      "name": "Resin Driveway Installer",
+      "serviceSlug": "driveway-and-paving",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "tarmac-contractor",
+      "name": "Tarmac Contractor",
+      "serviceSlug": "driveway-and-paving",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "dry-liner",
+      "name": "Dry Liner",
+      "serviceSlug": "dry-lining-and-drywall",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "drywall-contractor",
+      "name": "Drywall Contractor",
+      "serviceSlug": "dry-lining-and-drywall",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "metal-stud-framing-installer",
+      "name": "Metal Stud Framing Installer",
+      "serviceSlug": "dry-lining-and-drywall",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "plasterboard-installer",
+      "name": "Plasterboard Installer",
+      "serviceSlug": "dry-lining-and-drywall",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "commercial-electrician",
+      "name": "Commercial Electrician",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "domestic-electrician",
+      "name": "Domestic Electrician",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "electrical-contractor",
+      "name": "Electrical Contractor",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "electrical-inspector",
+      "name": "Electrical Inspector",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "electrical-testing-engineer",
+      "name": "Electrical Testing Engineer",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "emergency-electrician",
+      "name": "Emergency Electrician",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "ev-charger-installer",
+      "name": "EV Charger Installer",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "industrial-electrician",
+      "name": "Industrial Electrician",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "lighting-electrician",
+      "name": "Lighting Electrician",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "smart-home-electrician",
+      "name": "Smart Home Electrician",
+      "serviceSlug": "electrician",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "breeam-consultant",
+      "name": "BREEAM Consultant",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "carbon-consultant",
+      "name": "Carbon Consultant",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "domestic-energy-assessor",
+      "name": "Domestic Energy Assessor",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "energy-consultant",
+      "name": "Energy Consultant",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "epc-assessor",
+      "name": "EPC Assessor",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "retrofit-assessor",
+      "name": "Retrofit Assessor",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "retrofit-coordinator",
+      "name": "Retrofit Coordinator",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "sap-assessor",
+      "name": "SAP Assessor",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "sustainability-consultant",
+      "name": "Sustainability Consultant",
+      "serviceSlug": "energy-and-sustainability",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "architectural-engineer",
+      "name": "Architectural Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "bridge-engineer",
+      "name": "Bridge Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-acoustics-engineer",
+      "name": "Building Acoustics Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-systems-engineer",
+      "name": "Building Systems Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "civil-engineer",
+      "name": "Civil Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "coastal-engineer",
+      "name": "Coastal Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "construction-engineer",
+      "name": "Construction Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "drainage-design-engineer",
+      "name": "Drainage Design Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "electrical-engineer",
+      "name": "Electrical Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "energy-engineer",
+      "name": "Energy Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "environmental-engineer",
+      "name": "Environmental Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "fa-ade-engineer",
+      "name": "Façade Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "fire-protection-engineer",
+      "name": "Fire Protection Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "flood-risk-engineer",
+      "name": "Flood Risk Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "forensic-engineer",
+      "name": "Forensic Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "foundation-engineer",
+      "name": "Foundation Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "geotechnical-engineer",
+      "name": "Geotechnical Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "highway-engineer",
+      "name": "Highway Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "hydraulic-engineer",
+      "name": "Hydraulic Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "infrastructure-engineer",
+      "name": "Infrastructure Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "lighting-design-engineer",
+      "name": "Lighting Design Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "mechanical-engineer",
+      "name": "Mechanical Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "mep-engineer",
+      "name": "MEP Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "propping-and-shoring-engineer",
+      "name": "Propping & Shoring Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "public-health-engineer",
+      "name": "Public Health Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "railway-engineer",
+      "name": "Railway Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "renewable-energy-engineer",
+      "name": "Renewable Energy Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "road-engineer",
+      "name": "Road Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "security-engineer",
+      "name": "Security Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "site-engineer",
+      "name": "Site Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "structural-engineer",
+      "name": "Structural Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "traffic-signals-engineer",
+      "name": "Traffic Signals Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "transport-engineer",
+      "name": "Transport Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "tunnel-engineer",
+      "name": "Tunnel Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "utilities-engineer",
+      "name": "Utilities Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "ventilation-design-engineer",
+      "name": "Ventilation Design Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "vertical-transportation-engineer",
+      "name": "Vertical Transportation Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "water-engineer",
+      "name": "Water Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "welding-engineer",
+      "name": "Welding Engineer",
+      "serviceSlug": "engineer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "earthworks-contractor",
+      "name": "Earthworks Contractor",
+      "serviceSlug": "excavation-and-earthworks",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "excavation-contractor",
+      "name": "Excavation Contractor",
+      "serviceSlug": "excavation-and-earthworks",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "groundworks-contractor",
+      "name": "Groundworks Contractor",
+      "serviceSlug": "excavation-and-earthworks",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "mini-digger-operator",
+      "name": "Mini Digger Operator",
+      "serviceSlug": "excavation-and-earthworks",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "plant-operator",
+      "name": "Plant Operator",
+      "serviceSlug": "excavation-and-earthworks",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "trenching-contractor",
+      "name": "Trenching Contractor",
+      "serviceSlug": "excavation-and-earthworks",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "automated-gate-installer",
+      "name": "Automated Gate Installer",
+      "serviceSlug": "fencing-and-gates",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "electric-gate-installer",
+      "name": "Electric Gate Installer",
+      "serviceSlug": "fencing-and-gates",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "fencing-contractor",
+      "name": "Fencing Contractor",
+      "serviceSlug": "fencing-and-gates",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "gate-installer",
+      "name": "Gate Installer",
+      "serviceSlug": "fencing-and-gates",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "security-fencing-contractor",
+      "name": "Security Fencing Contractor",
+      "serviceSlug": "fencing-and-gates",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "timber-fencing-contractor",
+      "name": "Timber Fencing Contractor",
+      "serviceSlug": "fencing-and-gates",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "fire-alarm-engineer",
+      "name": "Fire Alarm Engineer",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fire-consultant",
+      "name": "Fire Consultant",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fire-door-inspector",
+      "name": "Fire Door Inspector",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fire-door-installer",
+      "name": "Fire Door Installer",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fire-engineer",
+      "name": "Fire Engineer",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fire-risk-assessor",
+      "name": "Fire Risk Assessor",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fire-stopping-contractor",
+      "name": "Fire Stopping Contractor",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "passive-fire-protection-contractor",
+      "name": "Passive Fire Protection Contractor",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "sprinkler-engineer",
+      "name": "Sprinkler Engineer",
+      "serviceSlug": "fire-safety",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "carpet-fitter",
+      "name": "Carpet Fitter",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "epoxy-flooring-contractor",
+      "name": "Epoxy Flooring Contractor",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "floor-sanding-specialist",
+      "name": "Floor Sanding Specialist",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "laminate-floor-installer",
+      "name": "Laminate Floor Installer",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "parquet-flooring-specialist",
+      "name": "Parquet Flooring Specialist",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "resin-flooring-contractor",
+      "name": "Resin Flooring Contractor",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "screeding-contractor",
+      "name": "Screeding Contractor",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "vinyl-floor-installer",
+      "name": "Vinyl Floor Installer",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "wood-flooring-installer",
+      "name": "Wood Flooring Installer",
+      "serviceSlug": "flooring",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "foundation-contractor",
+      "name": "Foundation Contractor",
+      "serviceSlug": "foundation-and-piling",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "mini-piling-contractor",
+      "name": "Mini Piling Contractor",
+      "serviceSlug": "foundation-and-piling",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "piling-contractor",
+      "name": "Piling Contractor",
+      "serviceSlug": "foundation-and-piling",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "raft-foundation-contractor",
+      "name": "Raft Foundation Contractor",
+      "serviceSlug": "foundation-and-piling",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "underpinning-contractor",
+      "name": "Underpinning Contractor",
+      "serviceSlug": "foundation-and-piling",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "bespoke-furniture-maker",
+      "name": "Bespoke Furniture Maker",
+      "serviceSlug": "furniture-and-cabinetry",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "cabinet-maker",
+      "name": "Cabinet Maker",
+      "serviceSlug": "furniture-and-cabinetry",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "fitted-furniture-installer",
+      "name": "Fitted Furniture Installer",
+      "serviceSlug": "furniture-and-cabinetry",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "furniture-restorer",
+      "name": "Furniture Restorer",
+      "serviceSlug": "furniture-and-cabinetry",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "wardrobe-installer",
+      "name": "Wardrobe Installer",
+      "serviceSlug": "furniture-and-cabinetry",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "garage-builder",
+      "name": "Garage Builder",
+      "serviceSlug": "garage-and-garage-doors",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "garage-conversion-contractor",
+      "name": "Garage Conversion Contractor",
+      "serviceSlug": "garage-and-garage-doors",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "garage-door-installer",
+      "name": "Garage Door Installer",
+      "serviceSlug": "garage-and-garage-doors",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "garage-door-repairer",
+      "name": "Garage Door Repairer",
+      "serviceSlug": "garage-and-garage-doors",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "roller-shutter-installer",
+      "name": "Roller Shutter Installer",
+      "serviceSlug": "garage-and-garage-doors",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "garden-maintenance-contractor",
+      "name": "Garden Maintenance Contractor",
+      "serviceSlug": "gardener-and-grounds-maintenance",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "gardener",
+      "name": "Gardener",
+      "serviceSlug": "gardener-and-grounds-maintenance",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "grounds-maintenance-contractor",
+      "name": "Grounds Maintenance Contractor",
+      "serviceSlug": "gardener-and-grounds-maintenance",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "hedge-cutting-specialist",
+      "name": "Hedge Cutting Specialist",
+      "serviceSlug": "gardener-and-grounds-maintenance",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "lawn-care-specialist",
+      "name": "Lawn Care Specialist",
+      "serviceSlug": "gardener-and-grounds-maintenance",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "boiler-engineer",
+      "name": "Boiler Engineer",
+      "serviceSlug": "gas-engineer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-gas-engineer",
+      "name": "Commercial Gas Engineer",
+      "serviceSlug": "gas-engineer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "domestic-gas-engineer",
+      "name": "Domestic Gas Engineer",
+      "serviceSlug": "gas-engineer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "gas-boiler-installer",
+      "name": "Gas Boiler Installer",
+      "serviceSlug": "gas-engineer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "gas-boiler-service-engineer",
+      "name": "Gas Boiler Service Engineer",
+      "serviceSlug": "gas-engineer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "lpg-engineer",
+      "name": "LPG Engineer",
+      "serviceSlug": "gas-engineer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "glass-balustrade-installer",
+      "name": "Glass Balustrade Installer",
+      "serviceSlug": "glazing-and-glass",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "glass-repair-specialist",
+      "name": "Glass Repair Specialist",
+      "serviceSlug": "glazing-and-glass",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "glazed-unit-replacement-specialist",
+      "name": "Glazed Unit Replacement Specialist",
+      "serviceSlug": "glazing-and-glass",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "glazier",
+      "name": "Glazier",
+      "serviceSlug": "glazing-and-glass",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "shopfront-glazier",
+      "name": "Shopfront Glazier",
+      "serviceSlug": "glazing-and-glass",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "shower-screen-installer",
+      "name": "Shower Screen Installer",
+      "serviceSlug": "glazing-and-glass",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "drainage-groundworker",
+      "name": "Drainage Groundworker",
+      "serviceSlug": "groundworker",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "foundation-groundworker",
+      "name": "Foundation Groundworker",
+      "serviceSlug": "groundworker",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "general-groundworker",
+      "name": "General Groundworker",
+      "serviceSlug": "groundworker",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "kerb-and-edging-groundworker",
+      "name": "Kerb & Edging Groundworker",
+      "serviceSlug": "groundworker",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "site-preparation-contractor",
+      "name": "Site Preparation Contractor",
+      "serviceSlug": "groundworker",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "fascia-installer",
+      "name": "Fascia Installer",
+      "serviceSlug": "guttering-and-rainwater",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "gutter-cleaner",
+      "name": "Gutter Cleaner",
+      "serviceSlug": "guttering-and-rainwater",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "gutter-installer",
+      "name": "Gutter Installer",
+      "serviceSlug": "guttering-and-rainwater",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "gutter-repairer",
+      "name": "Gutter Repairer",
+      "serviceSlug": "guttering-and-rainwater",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "soffit-installer",
+      "name": "Soffit Installer",
+      "serviceSlug": "guttering-and-rainwater",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "general-handyman",
+      "name": "General Handyman",
+      "serviceSlug": "handyman",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "home-maintenance-handyman",
+      "name": "Home Maintenance Handyman",
+      "serviceSlug": "handyman",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "property-repair-handyman",
+      "name": "Property Repair Handyman",
+      "serviceSlug": "handyman",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "boiler-installer",
+      "name": "Boiler Installer",
+      "serviceSlug": "heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "central-heating-engineer",
+      "name": "Central Heating Engineer",
+      "serviceSlug": "heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "heat-pump-engineer",
+      "name": "Heat Pump Engineer",
+      "serviceSlug": "heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "heating-controls-engineer",
+      "name": "Heating Controls Engineer",
+      "serviceSlug": "heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "heating-engineer",
+      "name": "Heating Engineer",
+      "serviceSlug": "heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "radiator-installer",
+      "name": "Radiator Installer",
+      "serviceSlug": "heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "highway-contractor",
+      "name": "Highway Contractor",
+      "serviceSlug": "highway-and-road-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "kerbing-contractor",
+      "name": "Kerbing Contractor",
+      "serviceSlug": "highway-and-road-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "line-marking-contractor",
+      "name": "Line Marking Contractor",
+      "serviceSlug": "highway-and-road-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "road-maintenance-contractor",
+      "name": "Road Maintenance Contractor",
+      "serviceSlug": "highway-and-road-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "road-surfacing-contractor",
+      "name": "Road Surfacing Contractor",
+      "serviceSlug": "highway-and-road-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "street-works-contractor",
+      "name": "Street Works Contractor",
+      "serviceSlug": "highway-and-road-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "hmo-consultant",
+      "name": "HMO Consultant",
+      "serviceSlug": "hmo-and-landlord-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "hmo-licensing-consultant",
+      "name": "HMO Licensing Consultant",
+      "serviceSlug": "hmo-and-landlord-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "hmo-planning-consultant",
+      "name": "HMO Planning Consultant",
+      "serviceSlug": "hmo-and-landlord-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "landlord-compliance-consultant",
+      "name": "Landlord Compliance Consultant",
+      "serviceSlug": "hmo-and-landlord-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "property-licensing-consultant",
+      "name": "Property Licensing Consultant",
+      "serviceSlug": "hmo-and-landlord-compliance",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "automated-blind-installer",
+      "name": "Automated Blind Installer",
+      "serviceSlug": "home-automation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "home-automation-engineer",
+      "name": "Home Automation Engineer",
+      "serviceSlug": "home-automation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "smart-heating-installer",
+      "name": "Smart Heating Installer",
+      "serviceSlug": "home-automation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "smart-home-installer",
+      "name": "Smart Home Installer",
+      "serviceSlug": "home-automation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "smart-lighting-installer",
+      "name": "Smart Lighting Installer",
+      "serviceSlug": "home-automation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "acoustic-insulation-installer",
+      "name": "Acoustic Insulation Installer",
+      "serviceSlug": "insulation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "cavity-wall-insulation-installer",
+      "name": "Cavity Wall Insulation Installer",
+      "serviceSlug": "insulation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "external-wall-insulation-installer",
+      "name": "External Wall Insulation Installer",
+      "serviceSlug": "insulation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "internal-wall-insulation-installer",
+      "name": "Internal Wall Insulation Installer",
+      "serviceSlug": "insulation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "loft-insulation-installer",
+      "name": "Loft Insulation Installer",
+      "serviceSlug": "insulation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "roof-insulation-installer",
+      "name": "Roof Insulation Installer",
+      "serviceSlug": "insulation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "commercial-interior-designer",
+      "name": "Commercial Interior Designer",
+      "serviceSlug": "interior-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "hospitality-interior-designer",
+      "name": "Hospitality Interior Designer",
+      "serviceSlug": "interior-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "interior-designer",
+      "name": "Interior Designer",
+      "serviceSlug": "interior-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "residential-interior-designer",
+      "name": "Residential Interior Designer",
+      "serviceSlug": "interior-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "retail-interior-designer",
+      "name": "Retail Interior Designer",
+      "serviceSlug": "interior-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "commercial-fit-out-contractor",
+      "name": "Commercial Fit-Out Contractor",
+      "serviceSlug": "interior-fit-out",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "office-fit-out-contractor",
+      "name": "Office Fit-Out Contractor",
+      "serviceSlug": "interior-fit-out",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "restaurant-fit-out-contractor",
+      "name": "Restaurant Fit-Out Contractor",
+      "serviceSlug": "interior-fit-out",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "retail-fit-out-contractor",
+      "name": "Retail Fit-Out Contractor",
+      "serviceSlug": "interior-fit-out",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "shopfitting-contractor",
+      "name": "Shopfitting Contractor",
+      "serviceSlug": "interior-fit-out",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "garden-irrigation-installer",
+      "name": "Garden Irrigation Installer",
+      "serviceSlug": "irrigation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "irrigation-contractor",
+      "name": "Irrigation Contractor",
+      "serviceSlug": "irrigation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "irrigation-engineer",
+      "name": "Irrigation Engineer",
+      "serviceSlug": "irrigation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "architectural-joiner",
+      "name": "Architectural Joiner",
+      "serviceSlug": "joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "bench-joiner",
+      "name": "Bench Joiner",
+      "serviceSlug": "joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "bespoke-joiner",
+      "name": "Bespoke Joiner",
+      "serviceSlug": "joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "door-joiner",
+      "name": "Door Joiner",
+      "serviceSlug": "joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "kitchen-joiner",
+      "name": "Kitchen Joiner",
+      "serviceSlug": "joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "staircase-joiner",
+      "name": "Staircase Joiner",
+      "serviceSlug": "joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "window-joiner",
+      "name": "Window Joiner",
+      "serviceSlug": "joiner",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "kitchen-designer",
+      "name": "Kitchen Designer",
+      "serviceSlug": "kitchen-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "kitchen-fitter",
+      "name": "Kitchen Fitter",
+      "serviceSlug": "kitchen-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "kitchen-installer",
+      "name": "Kitchen Installer",
+      "serviceSlug": "kitchen-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "kitchen-renovation-contractor",
+      "name": "Kitchen Renovation Contractor",
+      "serviceSlug": "kitchen-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "kitchen-worktop-installer",
+      "name": "Kitchen Worktop Installer",
+      "serviceSlug": "kitchen-specialist",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "development-consultant",
+      "name": "Development Consultant",
+      "serviceSlug": "land-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "land-acquisition-consultant",
+      "name": "Land Acquisition Consultant",
+      "serviceSlug": "land-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "land-appraisal-consultant",
+      "name": "Land Appraisal Consultant",
+      "serviceSlug": "land-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "land-consultant",
+      "name": "Land Consultant",
+      "serviceSlug": "land-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "land-planning-consultant",
+      "name": "Land Planning Consultant",
+      "serviceSlug": "land-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "garden-designer",
+      "name": "Garden Designer",
+      "serviceSlug": "landscape-architect-and-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "landscape-architect",
+      "name": "Landscape Architect",
+      "serviceSlug": "landscape-architect-and-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "landscape-consultant",
+      "name": "Landscape Consultant",
+      "serviceSlug": "landscape-architect-and-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "landscape-designer",
+      "name": "Landscape Designer",
+      "serviceSlug": "landscape-architect-and-designer",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "decking-installer",
+      "name": "Decking Installer",
+      "serviceSlug": "landscaper",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "hard-landscaper",
+      "name": "Hard Landscaper",
+      "serviceSlug": "landscaper",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "landscape-contractor",
+      "name": "Landscape Contractor",
+      "serviceSlug": "landscaper",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "soft-landscaper",
+      "name": "Soft Landscaper",
+      "serviceSlug": "landscaper",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "turf-installer",
+      "name": "Turf Installer",
+      "serviceSlug": "landscaper",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "gas-leak-detection-specialist",
+      "name": "Gas Leak Detection Specialist",
+      "serviceSlug": "leak-detection",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "leak-detection-engineer",
+      "name": "Leak Detection Engineer",
+      "serviceSlug": "leak-detection",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "thermal-imaging-leak-specialist",
+      "name": "Thermal Imaging Leak Specialist",
+      "serviceSlug": "leak-detection",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "water-leak-detection-specialist",
+      "name": "Water Leak Detection Specialist",
+      "serviceSlug": "leak-detection",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "escalator-engineer",
+      "name": "Escalator Engineer",
+      "serviceSlug": "lift-and-elevator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "lift-engineer",
+      "name": "Lift Engineer",
+      "serviceSlug": "lift-and-elevator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "lift-installer",
+      "name": "Lift Installer",
+      "serviceSlug": "lift-and-elevator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "lift-maintenance-engineer",
+      "name": "Lift Maintenance Engineer",
+      "serviceSlug": "lift-and-elevator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "platform-lift-engineer",
+      "name": "Platform Lift Engineer",
+      "serviceSlug": "lift-and-elevator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "architectural-lighting-designer",
+      "name": "Architectural Lighting Designer",
+      "serviceSlug": "lighting",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "emergency-lighting-engineer",
+      "name": "Emergency Lighting Engineer",
+      "serviceSlug": "lighting",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "exterior-lighting-installer",
+      "name": "Exterior Lighting Installer",
+      "serviceSlug": "lighting",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "lighting-designer",
+      "name": "Lighting Designer",
+      "serviceSlug": "lighting",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "lighting-engineer",
+      "name": "Lighting Engineer",
+      "serviceSlug": "lighting",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "auto-locksmith",
+      "name": "Auto Locksmith",
+      "serviceSlug": "locksmith",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "commercial-locksmith",
+      "name": "Commercial Locksmith",
+      "serviceSlug": "locksmith",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "domestic-locksmith",
+      "name": "Domestic Locksmith",
+      "serviceSlug": "locksmith",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "emergency-locksmith",
+      "name": "Emergency Locksmith",
+      "serviceSlug": "locksmith",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "safe-engineer",
+      "name": "Safe Engineer",
+      "serviceSlug": "locksmith",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "dormer-loft-contractor",
+      "name": "Dormer Loft Contractor",
+      "serviceSlug": "loft-conversion",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "loft-conversion-builder",
+      "name": "Loft Conversion Builder",
+      "serviceSlug": "loft-conversion",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "loft-conversion-specialist",
+      "name": "Loft Conversion Specialist",
+      "serviceSlug": "loft-conversion",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "loft-ladder-installer",
+      "name": "Loft Ladder Installer",
+      "serviceSlug": "loft-conversion",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "building-maintenance-contractor",
+      "name": "Building Maintenance Contractor",
+      "serviceSlug": "maintenance-and-property-maintenance",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-maintenance-contractor",
+      "name": "Commercial Maintenance Contractor",
+      "serviceSlug": "maintenance-and-property-maintenance",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "facilities-maintenance-contractor",
+      "name": "Facilities Maintenance Contractor",
+      "serviceSlug": "maintenance-and-property-maintenance",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "planned-maintenance-contractor",
+      "name": "Planned Maintenance Contractor",
+      "serviceSlug": "maintenance-and-property-maintenance",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "reactive-maintenance-contractor",
+      "name": "Reactive Maintenance Contractor",
+      "serviceSlug": "maintenance-and-property-maintenance",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "electrical-services-contractor",
+      "name": "Electrical Services Contractor",
+      "serviceSlug": "mep-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "mechanical-services-contractor",
+      "name": "Mechanical Services Contractor",
+      "serviceSlug": "mep-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "mep-contractor",
+      "name": "MEP Contractor",
+      "serviceSlug": "mep-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "public-health-services-contractor",
+      "name": "Public Health Services Contractor",
+      "serviceSlug": "mep-contractor",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "architectural-metalworker",
+      "name": "Architectural Metalworker",
+      "serviceSlug": "metal-fabrication-and-steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "metal-fabricator",
+      "name": "Metal Fabricator",
+      "serviceSlug": "metal-fabrication-and-steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "metalwork-installer",
+      "name": "Metalwork Installer",
+      "serviceSlug": "metal-fabrication-and-steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "steel-fabricator",
+      "name": "Steel Fabricator",
+      "serviceSlug": "metal-fabrication-and-steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "steel-staircase-and-balcony-fabricator",
+      "name": "Steel Staircase & Balcony Fabricator",
+      "serviceSlug": "metal-fabrication-and-steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "welder",
+      "name": "Welder",
+      "serviceSlug": "metal-fabrication-and-steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "condensation-treatment-specialist",
+      "name": "Condensation Treatment Specialist",
+      "serviceSlug": "mould-remediation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "mould-removal-contractor",
+      "name": "Mould Removal Contractor",
+      "serviceSlug": "mould-remediation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "mould-survey-specialist",
+      "name": "Mould Survey Specialist",
+      "serviceSlug": "mould-remediation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "furniture-assembly-specialist",
+      "name": "Furniture Assembly Specialist",
+      "serviceSlug": "moving-services",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "man-and-van-service",
+      "name": "Man and Van Service",
+      "serviceSlug": "moving-services",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "moving-company",
+      "name": "Moving Company",
+      "serviceSlug": "moving-services",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "office-removals-contractor",
+      "name": "Office Removals Contractor",
+      "serviceSlug": "moving-services",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "packing-and-unpacking-service",
+      "name": "Packing & Unpacking Service",
+      "serviceSlug": "moving-services",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "specialist-item-mover",
+      "name": "Specialist Item Mover",
+      "serviceSlug": "moving-services",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "data-cabling-installer",
+      "name": "Data Cabling Installer",
+      "serviceSlug": "network-and-data-cabling",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "fibre-optic-installer",
+      "name": "Fibre Optic Installer",
+      "serviceSlug": "network-and-data-cabling",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "network-engineer",
+      "name": "Network Engineer",
+      "serviceSlug": "network-and-data-cabling",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "structured-cabling-contractor",
+      "name": "Structured Cabling Contractor",
+      "serviceSlug": "network-and-data-cabling",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "telecoms-installer",
+      "name": "Telecoms Installer",
+      "serviceSlug": "network-and-data-cabling",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "apartment-builder",
+      "name": "Apartment Builder",
+      "serviceSlug": "new-build-contractor",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "commercial-new-build-contractor",
+      "name": "Commercial New Build Contractor",
+      "serviceSlug": "new-build-contractor",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "house-builder",
+      "name": "House Builder",
+      "serviceSlug": "new-build-contractor",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "residential-development-contractor",
+      "name": "Residential Development Contractor",
+      "serviceSlug": "new-build-contractor",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "self-build-contractor",
+      "name": "Self-Build Contractor",
+      "serviceSlug": "new-build-contractor",
+      "leadFeeCredits": 22
+    },
+    {
+      "slug": "noise-consultant",
+      "name": "Noise Consultant",
+      "serviceSlug": "noise-and-vibration",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "noise-survey-specialist",
+      "name": "Noise Survey Specialist",
+      "serviceSlug": "noise-and-vibration",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "vibration-consultant",
+      "name": "Vibration Consultant",
+      "serviceSlug": "noise-and-vibration",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "vibration-monitoring-specialist",
+      "name": "Vibration Monitoring Specialist",
+      "serviceSlug": "noise-and-vibration",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "oil-boiler-engineer",
+      "name": "Oil Boiler Engineer",
+      "serviceSlug": "oil-heating",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "oil-boiler-installer",
+      "name": "Oil Boiler Installer",
+      "serviceSlug": "oil-heating",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "oil-boiler-service-engineer",
+      "name": "Oil Boiler Service Engineer",
+      "serviceSlug": "oil-heating",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "oil-tank-installer",
+      "name": "Oil Tank Installer",
+      "serviceSlug": "oil-heating",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "garden-office-builder",
+      "name": "Garden Office Builder",
+      "serviceSlug": "outdoor-buildings",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "log-cabin-installer",
+      "name": "Log Cabin Installer",
+      "serviceSlug": "outdoor-buildings",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "outbuilding-contractor",
+      "name": "Outbuilding Contractor",
+      "serviceSlug": "outdoor-buildings",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "shed-builder",
+      "name": "Shed Builder",
+      "serviceSlug": "outdoor-buildings",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "summer-house-installer",
+      "name": "Summer House Installer",
+      "serviceSlug": "outdoor-buildings",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-decorator",
+      "name": "Commercial Decorator",
+      "serviceSlug": "painter-and-decorator",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "exterior-painter",
+      "name": "Exterior Painter",
+      "serviceSlug": "painter-and-decorator",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "interior-painter",
+      "name": "Interior Painter",
+      "serviceSlug": "painter-and-decorator",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "paint-sprayer",
+      "name": "Paint Sprayer",
+      "serviceSlug": "painter-and-decorator",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "painter",
+      "name": "Painter",
+      "serviceSlug": "painter-and-decorator",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "wallpaper-installer",
+      "name": "Wallpaper Installer",
+      "serviceSlug": "painter-and-decorator",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "party-wall-consultant",
+      "name": "Party Wall Consultant",
+      "serviceSlug": "party-wall",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "party-wall-surveyor",
+      "name": "Party Wall Surveyor",
+      "serviceSlug": "party-wall",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "bird-control-specialist",
+      "name": "Bird Control Specialist",
+      "serviceSlug": "pest-control",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "insect-control-specialist",
+      "name": "Insect Control Specialist",
+      "serviceSlug": "pest-control",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "pest-controller",
+      "name": "Pest Controller",
+      "serviceSlug": "pest-control",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "rodent-control-specialist",
+      "name": "Rodent Control Specialist",
+      "serviceSlug": "pest-control",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "development-planning-consultant",
+      "name": "Development Planning Consultant",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "planning-agent",
+      "name": "Planning Agent",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "planning-consultant",
+      "name": "Planning Consultant",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "planning-enforcement-consultant",
+      "name": "Planning Enforcement Consultant",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "planning-permission-consultant",
+      "name": "Planning Permission Consultant",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "town-planner",
+      "name": "Town Planner",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "urban-designer",
+      "name": "Urban Designer",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "urban-planner",
+      "name": "Urban Planner",
+      "serviceSlug": "planning-and-development",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "crane-operator",
+      "name": "Crane Operator",
+      "serviceSlug": "plant-and-machinery",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "digger-operator",
+      "name": "Digger Operator",
+      "serviceSlug": "plant-and-machinery",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "excavator-operator",
+      "name": "Excavator Operator",
+      "serviceSlug": "plant-and-machinery",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "forklift-operator",
+      "name": "Forklift Operator",
+      "serviceSlug": "plant-and-machinery",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "heavy-plant-operator",
+      "name": "Heavy Plant Operator",
+      "serviceSlug": "plant-and-machinery",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "plant-hire-contractor",
+      "name": "Plant Hire Contractor",
+      "serviceSlug": "plant-and-machinery",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "external-renderer",
+      "name": "External Renderer",
+      "serviceSlug": "plasterer-and-renderer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "lime-plasterer",
+      "name": "Lime Plasterer",
+      "serviceSlug": "plasterer-and-renderer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "plasterer",
+      "name": "Plasterer",
+      "serviceSlug": "plasterer-and-renderer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "rendering-contractor",
+      "name": "Rendering Contractor",
+      "serviceSlug": "plasterer-and-renderer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "skimming-specialist",
+      "name": "Skimming Specialist",
+      "serviceSlug": "plasterer-and-renderer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "venetian-plaster-specialist",
+      "name": "Venetian Plaster Specialist",
+      "serviceSlug": "plasterer-and-renderer",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "bathroom-plumber",
+      "name": "Bathroom Plumber",
+      "serviceSlug": "plumber",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-plumber",
+      "name": "Commercial Plumber",
+      "serviceSlug": "plumber",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "domestic-plumber",
+      "name": "Domestic Plumber",
+      "serviceSlug": "plumber",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "emergency-plumber",
+      "name": "Emergency Plumber",
+      "serviceSlug": "plumber",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "pipe-fitter",
+      "name": "Pipe Fitter",
+      "serviceSlug": "plumber",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "plumbing-contractor",
+      "name": "Plumbing Contractor",
+      "serviceSlug": "plumber",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "hot-tub-installer",
+      "name": "Hot Tub Installer",
+      "serviceSlug": "pool-and-spa",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "pool-engineer",
+      "name": "Pool Engineer",
+      "serviceSlug": "pool-and-spa",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "pool-maintenance-specialist",
+      "name": "Pool Maintenance Specialist",
+      "serviceSlug": "pool-and-spa",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "swimming-pool-builder",
+      "name": "Swimming Pool Builder",
+      "serviceSlug": "pool-and-spa",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "block-manager",
+      "name": "Block Manager",
+      "serviceSlug": "property-management",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-manager",
+      "name": "Building Manager",
+      "serviceSlug": "property-management",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "commercial-property-manager",
+      "name": "Commercial Property Manager",
+      "serviceSlug": "property-management",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "estate-manager",
+      "name": "Estate Manager",
+      "serviceSlug": "property-management",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "facilities-manager",
+      "name": "Facilities Manager",
+      "serviceSlug": "property-management",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "hmo-manager",
+      "name": "HMO Manager",
+      "serviceSlug": "property-management",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "residential-property-manager",
+      "name": "Residential Property Manager",
+      "serviceSlug": "property-management",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "fire-damage-restoration-contractor",
+      "name": "Fire Damage Restoration Contractor",
+      "serviceSlug": "property-restoration",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "flood-damage-restoration-contractor",
+      "name": "Flood Damage Restoration Contractor",
+      "serviceSlug": "property-restoration",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "period-property-restorer",
+      "name": "Period Property Restorer",
+      "serviceSlug": "property-restoration",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "property-restoration-contractor",
+      "name": "Property Restoration Contractor",
+      "serviceSlug": "property-restoration",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "clerk-of-works",
+      "name": "Clerk of Works",
+      "serviceSlug": "quality-assurance-and-inspection",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "construction-quality-inspector",
+      "name": "Construction Quality Inspector",
+      "serviceSlug": "quality-assurance-and-inspection",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "quality-assurance-consultant",
+      "name": "Quality Assurance Consultant",
+      "serviceSlug": "quality-assurance-and-inspection",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "quality-control-inspector",
+      "name": "Quality Control Inspector",
+      "serviceSlug": "quality-assurance-and-inspection",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "site-inspector",
+      "name": "Site Inspector",
+      "serviceSlug": "quality-assurance-and-inspection",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "cold-room-engineer",
+      "name": "Cold Room Engineer",
+      "serviceSlug": "refrigeration",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "commercial-refrigeration-engineer",
+      "name": "Commercial Refrigeration Engineer",
+      "serviceSlug": "refrigeration",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "refrigeration-engineer",
+      "name": "Refrigeration Engineer",
+      "serviceSlug": "refrigeration",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "refrigeration-installer",
+      "name": "Refrigeration Installer",
+      "serviceSlug": "refrigeration",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "air-source-heat-pump-installer",
+      "name": "Air Source Heat Pump Installer",
+      "serviceSlug": "renewable-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "battery-storage-installer",
+      "name": "Battery Storage Installer",
+      "serviceSlug": "renewable-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "ground-source-heat-pump-installer",
+      "name": "Ground Source Heat Pump Installer",
+      "serviceSlug": "renewable-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "renewable-energy-consultant",
+      "name": "Renewable Energy Consultant",
+      "serviceSlug": "renewable-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "renewable-energy-systems-installer",
+      "name": "Renewable Energy Systems Installer",
+      "serviceSlug": "renewable-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "solar-thermal-installer",
+      "name": "Solar Thermal Installer",
+      "serviceSlug": "renewable-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-refurbishment-contractor",
+      "name": "Commercial Refurbishment Contractor",
+      "serviceSlug": "restoration-and-refurbishment",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "heritage-restoration-contractor",
+      "name": "Heritage Restoration Contractor",
+      "serviceSlug": "restoration-and-refurbishment",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "refurbishment-contractor",
+      "name": "Refurbishment Contractor",
+      "serviceSlug": "restoration-and-refurbishment",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "residential-refurbishment-contractor",
+      "name": "Residential Refurbishment Contractor",
+      "serviceSlug": "restoration-and-refurbishment",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-roofer",
+      "name": "Commercial Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "flat-roofer",
+      "name": "Flat Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "grp-fibreglass-roofer",
+      "name": "GRP/Fibreglass Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "lead-roofer",
+      "name": "Lead Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "metal-roofer",
+      "name": "Metal Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "pitched-roofer",
+      "name": "Pitched Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "roof-cleaner",
+      "name": "Roof Cleaner",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "roof-repair-specialist",
+      "name": "Roof Repair Specialist",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "slate-roofer",
+      "name": "Slate Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "tile-roofer",
+      "name": "Tile Roofer",
+      "serviceSlug": "roofer",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "commercial-scaffolder",
+      "name": "Commercial Scaffolder",
+      "serviceSlug": "scaffolding",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "domestic-scaffolder",
+      "name": "Domestic Scaffolder",
+      "serviceSlug": "scaffolding",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "scaffolding-contractor",
+      "name": "Scaffolding Contractor",
+      "serviceSlug": "scaffolding",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "temporary-roof-scaffolder",
+      "name": "Temporary Roof Scaffolder",
+      "serviceSlug": "scaffolding",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "cesspit-specialist",
+      "name": "Cesspit Specialist",
+      "serviceSlug": "septic-and-sewage-systems",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "septic-tank-installer",
+      "name": "Septic Tank Installer",
+      "serviceSlug": "septic-and-sewage-systems",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "septic-tank-maintenance-contractor",
+      "name": "Septic Tank Maintenance Contractor",
+      "serviceSlug": "septic-and-sewage-systems",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "sewage-treatment-plant-installer",
+      "name": "Sewage Treatment Plant Installer",
+      "serviceSlug": "septic-and-sewage-systems",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "borehole-contractor",
+      "name": "Borehole Contractor",
+      "serviceSlug": "site-investigation",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "contaminated-land-specialist",
+      "name": "Contaminated Land Specialist",
+      "serviceSlug": "site-investigation",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "geotechnical-investigation-contractor",
+      "name": "Geotechnical Investigation Contractor",
+      "serviceSlug": "site-investigation",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "ground-investigation-contractor",
+      "name": "Ground Investigation Contractor",
+      "serviceSlug": "site-investigation",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "soil-testing-specialist",
+      "name": "Soil Testing Specialist",
+      "serviceSlug": "site-investigation",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "solar-battery-installer",
+      "name": "Solar Battery Installer",
+      "serviceSlug": "solar-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "solar-panel-installer",
+      "name": "Solar Panel Installer",
+      "serviceSlug": "solar-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "solar-pv-installer",
+      "name": "Solar PV Installer",
+      "serviceSlug": "solar-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "solar-pv-maintenance-engineer",
+      "name": "Solar PV Maintenance Engineer",
+      "serviceSlug": "solar-energy",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "steel-erector",
+      "name": "Steel Erector",
+      "serviceSlug": "steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "steel-fixer",
+      "name": "Steel Fixer",
+      "serviceSlug": "steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "structural-steel-contractor",
+      "name": "Structural Steel Contractor",
+      "serviceSlug": "steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "structural-steelwork-fabricator",
+      "name": "Structural Steelwork Fabricator",
+      "serviceSlug": "steelwork",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "natural-stone-installer",
+      "name": "Natural Stone Installer",
+      "serviceSlug": "stonemason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "stone-restoration-specialist",
+      "name": "Stone Restoration Specialist",
+      "serviceSlug": "stonemason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "stonemason",
+      "name": "Stonemason",
+      "serviceSlug": "stonemason",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "boundary-surveyor",
+      "name": "Boundary Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-pathology-surveyor",
+      "name": "Building Pathology Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "building-surveyor",
+      "name": "Building Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "chartered-building-surveyor",
+      "name": "Chartered Building Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "commercial-property-surveyor",
+      "name": "Commercial Property Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "condition-surveyor",
+      "name": "Condition Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "defect-surveyor",
+      "name": "Defect Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "dilapidations-surveyor",
+      "name": "Dilapidations Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "drainage-condition-surveyor",
+      "name": "Drainage Condition Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "drone-surveyor",
+      "name": "Drone Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "engineering-surveyor",
+      "name": "Engineering Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "geomatics-surveyor",
+      "name": "Geomatics Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "hazardous-materials-surveyor",
+      "name": "Hazardous Materials Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "heritage-building-surveyor",
+      "name": "Heritage Building Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "highway-surveyor",
+      "name": "Highway Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "home-surveyor",
+      "name": "Home Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "land-surveyor",
+      "name": "Land Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "laser-scanning-surveyor",
+      "name": "Laser Scanning Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "measured-building-surveyor",
+      "name": "Measured Building Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "neighbourly-matters-surveyor",
+      "name": "Neighbourly Matters Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "parking-stress-surveyor",
+      "name": "Parking Stress Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "property-surveyor",
+      "name": "Property Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "quantity-surveyor",
+      "name": "Quantity Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "residential-surveyor",
+      "name": "Residential Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "rights-of-light-surveyor",
+      "name": "Rights of Light Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "roof-surveyor",
+      "name": "Roof Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "snagging-surveyor",
+      "name": "Snagging Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "stock-condition-surveyor",
+      "name": "Stock Condition Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "structural-survey-specialist",
+      "name": "Structural Survey Specialist",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "topographical-surveyor",
+      "name": "Topographical Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "traffic-surveyor",
+      "name": "Traffic Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "transport-survey-specialist",
+      "name": "Transport Survey Specialist",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "underground-utility-surveyor",
+      "name": "Underground Utility Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "valuation-surveyor",
+      "name": "Valuation Surveyor",
+      "serviceSlug": "surveyor",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "formwork-designer",
+      "name": "Formwork Designer",
+      "serviceSlug": "temporary-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "temporary-works-coordinator",
+      "name": "Temporary Works Coordinator",
+      "serviceSlug": "temporary-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "temporary-works-designer",
+      "name": "Temporary Works Designer",
+      "serviceSlug": "temporary-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "temporary-works-engineer",
+      "name": "Temporary Works Engineer",
+      "serviceSlug": "temporary-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "temporary-works-supervisor",
+      "name": "Temporary Works Supervisor",
+      "serviceSlug": "temporary-works",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "bathroom-tiler",
+      "name": "Bathroom Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "ceramic-tiler",
+      "name": "Ceramic Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "commercial-tiler",
+      "name": "Commercial Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "floor-tiler",
+      "name": "Floor Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "mosaic-tiler",
+      "name": "Mosaic Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "natural-stone-tiler",
+      "name": "Natural Stone Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "porcelain-tiler",
+      "name": "Porcelain Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "wall-tiler",
+      "name": "Wall Tiler",
+      "serviceSlug": "tiler",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "timber-condition-specialist",
+      "name": "Timber Condition Specialist",
+      "serviceSlug": "timber-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "timber-frame-contractor",
+      "name": "Timber Frame Contractor",
+      "serviceSlug": "timber-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "timber-preservation-specialist",
+      "name": "Timber Preservation Specialist",
+      "serviceSlug": "timber-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "timber-repair-specialist",
+      "name": "Timber Repair Specialist",
+      "serviceSlug": "timber-specialist",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "parking-consultant",
+      "name": "Parking Consultant",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "parking-survey-specialist",
+      "name": "Parking Survey Specialist",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "road-safety-consultant",
+      "name": "Road Safety Consultant",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "traffic-consultant",
+      "name": "Traffic Consultant",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "traffic-engineer",
+      "name": "Traffic Engineer",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "traffic-survey-contractor",
+      "name": "Traffic Survey Contractor",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "transport-consultant",
+      "name": "Transport Consultant",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "transport-planner",
+      "name": "Transport Planner",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "travel-plan-consultant",
+      "name": "Travel Plan Consultant",
+      "serviceSlug": "traffic-and-transport",
+      "leadFeeCredits": 10
+    },
+    {
+      "slug": "arboricultural-consultant",
+      "name": "Arboricultural Consultant",
+      "serviceSlug": "tree-and-arboricultural",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "arboricultural-surveyor",
+      "name": "Arboricultural Surveyor",
+      "serviceSlug": "tree-and-arboricultural",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "arborist",
+      "name": "Arborist",
+      "serviceSlug": "tree-and-arboricultural",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "tree-consultant",
+      "name": "Tree Consultant",
+      "serviceSlug": "tree-and-arboricultural",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "tree-surgeon",
+      "name": "Tree Surgeon",
+      "serviceSlug": "tree-and-arboricultural",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "aerial-installer",
+      "name": "Aerial Installer",
+      "serviceSlug": "tv-satellite-and-aerial",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "satellite-installer",
+      "name": "Satellite Installer",
+      "serviceSlug": "tv-satellite-and-aerial",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "tv-aerial-engineer",
+      "name": "TV Aerial Engineer",
+      "serviceSlug": "tv-satellite-and-aerial",
+      "leadFeeCredits": 4
+    },
+    {
+      "slug": "electric-underfloor-heating-installer",
+      "name": "Electric Underfloor Heating Installer",
+      "serviceSlug": "underfloor-heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "underfloor-heating-engineer",
+      "name": "Underfloor Heating Engineer",
+      "serviceSlug": "underfloor-heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "wet-underfloor-heating-installer",
+      "name": "Wet Underfloor Heating Installer",
+      "serviceSlug": "underfloor-heating",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "electricity-utility-contractor",
+      "name": "Electricity Utility Contractor",
+      "serviceSlug": "utilities",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "gas-utility-contractor",
+      "name": "Gas Utility Contractor",
+      "serviceSlug": "utilities",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "multi-utility-contractor",
+      "name": "Multi-Utility Contractor",
+      "serviceSlug": "utilities",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "telecom-utility-contractor",
+      "name": "Telecom Utility Contractor",
+      "serviceSlug": "utilities",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "utility-diversion-contractor",
+      "name": "Utility Diversion Contractor",
+      "serviceSlug": "utilities",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "water-main-contractor",
+      "name": "Water Main Contractor",
+      "serviceSlug": "utilities",
+      "leadFeeCredits": 18
+    },
+    {
+      "slug": "commercial-ventilation-engineer",
+      "name": "Commercial Ventilation Engineer",
+      "serviceSlug": "ventilation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "domestic-ventilation-engineer",
+      "name": "Domestic Ventilation Engineer",
+      "serviceSlug": "ventilation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "extract-ventilation-installer",
+      "name": "Extract Ventilation Installer",
+      "serviceSlug": "ventilation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "heat-recovery-ventilation-installer",
+      "name": "Heat Recovery Ventilation Installer",
+      "serviceSlug": "ventilation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "mvhr-engineer",
+      "name": "MVHR Engineer",
+      "serviceSlug": "ventilation",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "acoustic-partition-installer",
+      "name": "Acoustic Partition Installer",
+      "serviceSlug": "wall-and-partition",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "glass-partition-installer",
+      "name": "Glass Partition Installer",
+      "serviceSlug": "wall-and-partition",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "metal-stud-partition-installer",
+      "name": "Metal Stud Partition Installer",
+      "serviceSlug": "wall-and-partition",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "movable-wall-installer",
+      "name": "Movable Wall Installer",
+      "serviceSlug": "wall-and-partition",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "office-partition-installer",
+      "name": "Office Partition Installer",
+      "serviceSlug": "wall-and-partition",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "builders-waste-clearance",
+      "name": "Builders Waste Clearance",
+      "serviceSlug": "waste-management-and-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "bulk-waste-removal-contractor",
+      "name": "Bulk Waste Removal Contractor",
+      "serviceSlug": "waste-management-and-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "house-clearance-contractor",
+      "name": "House Clearance Contractor",
+      "serviceSlug": "waste-management-and-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "rubbish-removal-contractor",
+      "name": "Rubbish Removal Contractor",
+      "serviceSlug": "waste-management-and-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "skip-hire-company",
+      "name": "Skip Hire Company",
+      "serviceSlug": "waste-management-and-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "legionella-consultant",
+      "name": "Legionella Consultant",
+      "serviceSlug": "water-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "legionella-risk-assessor",
+      "name": "Legionella Risk Assessor",
+      "serviceSlug": "water-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "water-hygiene-consultant",
+      "name": "Water Hygiene Consultant",
+      "serviceSlug": "water-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "water-softener-installer",
+      "name": "Water Softener Installer",
+      "serviceSlug": "water-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "water-treatment-engineer",
+      "name": "Water Treatment Engineer",
+      "serviceSlug": "water-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "aluminium-fabricator",
+      "name": "Aluminium Fabricator",
+      "serviceSlug": "welder-and-fabricator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "architectural-welder",
+      "name": "Architectural Welder",
+      "serviceSlug": "welder-and-fabricator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "mig-welder",
+      "name": "MIG Welder",
+      "serviceSlug": "welder-and-fabricator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "mild-steel-fabricator",
+      "name": "Mild Steel Fabricator",
+      "serviceSlug": "welder-and-fabricator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "structural-welder",
+      "name": "Structural Welder",
+      "serviceSlug": "welder-and-fabricator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "tig-welder",
+      "name": "TIG Welder",
+      "serviceSlug": "welder-and-fabricator",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "aluminium-window-installer",
+      "name": "Aluminium Window Installer",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "bifold-door-installer",
+      "name": "Bifold Door Installer",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "composite-door-installer",
+      "name": "Composite Door Installer",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "conservatory-installer",
+      "name": "Conservatory Installer",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "conservatory-repair-specialist",
+      "name": "Conservatory Repair Specialist",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "door-fitter",
+      "name": "Door Fitter",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "double-glazing-installer",
+      "name": "Double Glazing Installer",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "sash-window-specialist",
+      "name": "Sash Window Specialist",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "upvc-window-installer",
+      "name": "UPVC Window Installer",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "window-fitter",
+      "name": "Window Fitter",
+      "serviceSlug": "windows-doors-and-conservatories",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "dry-rot-specialist",
+      "name": "Dry Rot Specialist",
+      "serviceSlug": "wood-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "timber-treatment-contractor",
+      "name": "Timber Treatment Contractor",
+      "serviceSlug": "wood-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "wet-rot-specialist",
+      "name": "Wet Rot Specialist",
+      "serviceSlug": "wood-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "woodworm-specialist",
+      "name": "Woodworm Specialist",
+      "serviceSlug": "wood-treatment",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "concrete-x-ray-specialist",
+      "name": "Concrete X-Ray Specialist",
+      "serviceSlug": "x-ray-and-non-destructive-testing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "non-destructive-testing-engineer",
+      "name": "Non-Destructive Testing Engineer",
+      "serviceSlug": "x-ray-and-non-destructive-testing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "structural-ndt-specialist",
+      "name": "Structural NDT Specialist",
+      "serviceSlug": "x-ray-and-non-destructive-testing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "ultrasonic-testing-specialist",
+      "name": "Ultrasonic Testing Specialist",
+      "serviceSlug": "x-ray-and-non-destructive-testing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "weld-inspection-specialist",
+      "name": "Weld Inspection Specialist",
+      "serviceSlug": "x-ray-and-non-destructive-testing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "grounds-clearance-contractor",
+      "name": "Grounds Clearance Contractor",
+      "serviceSlug": "yard-grounds-and-site-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "land-clearance-contractor",
+      "name": "Land Clearance Contractor",
+      "serviceSlug": "yard-grounds-and-site-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "site-clearance-contractor",
+      "name": "Site Clearance Contractor",
+      "serviceSlug": "yard-grounds-and-site-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "vegetation-clearance-contractor",
+      "name": "Vegetation Clearance Contractor",
+      "serviceSlug": "yard-grounds-and-site-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "yard-maintenance-contractor",
+      "name": "Yard Maintenance Contractor",
+      "serviceSlug": "yard-grounds-and-site-clearance",
+      "leadFeeCredits": 7
+    },
+    {
+      "slug": "copper-roofing-specialist",
+      "name": "Copper Roofing Specialist",
+      "serviceSlug": "zinc-lead-and-metal-roofing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "leadwork-specialist",
+      "name": "Leadwork Specialist",
+      "serviceSlug": "zinc-lead-and-metal-roofing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "metal-roofing-contractor",
+      "name": "Metal Roofing Contractor",
+      "serviceSlug": "zinc-lead-and-metal-roofing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "standing-seam-roofing-specialist",
+      "name": "Standing Seam Roofing Specialist",
+      "serviceSlug": "zinc-lead-and-metal-roofing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "zinc-cladding-installer",
+      "name": "Zinc Cladding Installer",
+      "serviceSlug": "zinc-lead-and-metal-roofing",
+      "leadFeeCredits": 12
+    },
+    {
+      "slug": "zinc-roofing-specialist",
+      "name": "Zinc Roofing Specialist",
+      "serviceSlug": "zinc-lead-and-metal-roofing",
+      "leadFeeCredits": 12
+    }
+  ]
+}
