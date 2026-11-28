@@ -156,19 +156,34 @@ export class AdminController {
     return this.admin.resolveCreditRequest(u.sub, id, false, dto.note);
   }
 
-  // ── Services ──
+  // ── Taxonomy / lead fees ──
   @Get('services')
   services() {
     return this.admin.listServices();
   }
 
-  @Patch('services/:slug')
-  leadFee(
+  @Post('services/:slug/lead-fee')
+  @HttpCode(HttpStatus.OK)
+  serviceLeadFee(
     @CurrentUser() u: JwtPayload,
     @Param('slug') slug: string,
     @Body() dto: LeadFeeDto,
   ) {
-    return this.admin.updateLeadFee(u.sub, slug, dto.leadFeeCredits);
+    return this.admin.setServiceTradeFees(u.sub, slug, dto.leadFeeCredits);
+  }
+
+  @Get('trades')
+  trades(@Query() q: AdminPageQueryDto) {
+    return this.admin.listTrades(q);
+  }
+
+  @Patch('trades/:slug')
+  tradeLeadFee(
+    @CurrentUser() u: JwtPayload,
+    @Param('slug') slug: string,
+    @Body() dto: LeadFeeDto,
+  ) {
+    return this.admin.updateTradeFee(u.sub, slug, dto.leadFeeCredits);
   }
 
   // ── Content ──

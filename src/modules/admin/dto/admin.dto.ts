@@ -40,6 +40,18 @@ export class AdminPageQueryDto {
   @IsOptional()
   @IsIn(['HOMEOWNER', 'TRADESPERSON', 'ADMIN'])
   role?: 'HOMEOWNER' | 'TRADESPERSON' | 'ADMIN';
+
+  /** Service slug filter (jobs, trades). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  service?: string;
+
+  /** Trade slug filter (jobs). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  trade?: string;
 }
 
 /** Required note shown to the user (rejection reason, info needed, suspension reason). */

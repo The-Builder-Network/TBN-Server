@@ -13,6 +13,10 @@ import { UploadsService } from '../uploads/uploads.service.js';
 import { JobsService } from '../jobs/jobs.service.js';
 import { ReviewsService } from '../reviews/reviews.service.js';
 import { MailService } from '../../common/mail.service.js';
+import {
+  toTradesWithService,
+  tradeWithServiceSelect,
+} from '../taxonomy/taxonomy.service.js';
 import type { AdminPageQueryDto } from './dto/admin.dto.js';
 
 type Db = Prisma.TransactionClient | PrismaService;
@@ -31,6 +35,23 @@ function page(q: AdminPageQueryDto) {
   const p = q.page ?? 1;
   const perPage = q.perPage ?? 25;
   return { skip: (p - 1) * perPage, take: perPage, page: p, perPage };
+}
+
+/** Admin › Lead fees row. */
+function adminTrade(t: {
+  slug: string;
+  name: string;
+  serviceSlug: string;
+  leadFeeCredits: number;
+  service: { name: string };
+}) {
+  return {
+    slug: t.slug,
+    name: t.name,
+    serviceSlug: t.serviceSlug,
+    serviceName: t.service.name,
+    leadFeeCredits: t.leadFeeCredits,
+  };
 }
 
 function meta(total: number, p: { page: number; perPage: number }) {
@@ -160,7 +181,7 @@ export class AdminService {
               createdAt: true,
             },
           },
-          services: { select: { serviceSlug: true, tradeSlug: true } },
+          trades: { select: { trade: { select: tradeWithServiceSelect } } },
         },
       }),
     ]);
@@ -173,9 +194,8 @@ export class AdminService {
         avatarUrl: r.user.avatarUrl,
         username: r.username,
         companyName: r.companyName,
-        trade: r.trade,
         postcode: r.postcode,
-        services: r.services.map((s) => s.serviceSlug),
+        trades: toTradesWithService(r.trades.map((t) => t.trade)),
         hasIdDocument: !!(r.idDocumentKey || r.idDocumentUrl),
         verificationStatus: r.verificationStatus,
         verificationNote: r.verificationNote,
@@ -204,7 +224,7 @@ export class AdminService {
         lastLoginAt: true,
         tradespersonProfile: {
           include: {
-            services: true,
+            trades: { select: { trade: { select: tradeWithServiceSelect } } },
             qualifications: true,
             documents: true,
             portfolioItems: { orderBy: { sortOrder: 'asc' }, take: 12 },
@@ -218,7 +238,7 @@ export class AdminService {
     }
     const profile = user.tradespersonProfile;
 
-    const [account, leadCounts, auditLog, serviceNames] = await Promise.all([
+    const [account, leadCounts, auditLog] = await Promise.all([
       this.credits.getAccount(userId),
       this.prisma.lead.groupBy({
         by: ['status'],
@@ -231,13 +251,8 @@ export class AdminService {
         take: 20,
         include: { admin: { select: { name: true } } },
       }),
-      this.prisma.service.findMany({
-        where: { slug: { in: profile.services.map((s) => s.serviceSlug) } },
-        select: { slug: true, name: true },
-      }),
     ]);
 
-    const nameOf = new Map(serviceNames.map((s) => [s.slug, s.name]));
     const { reviewedBy, ...rest } = profile;
     return {
       user: {
@@ -255,11 +270,7 @@ export class AdminService {
       profile: {
         ...rest,
         idDocumentKey: undefined, // private S3 key: never sent to the client
-        services: profile.services.map((s) => ({
-          serviceSlug: s.serviceSlug,
-          serviceName: nameOf.get(s.serviceSlug) ?? s.serviceSlug,
-          tradeSlug: s.tradeSlug || null,
-        })),
+        trades: toTradesWithService(profile.trades.map((t) => t.trade)),
         reviewedByName: reviewedBy?.name ?? null,
         idDocumentUrl: undefined, // legacy public URL column
         // The file itself is streamed from GET /admin/tradespeople/:userId/id-document.
@@ -671,36 +682,106 @@ export class AdminService {
     return this.credits.getHistory(userId, q.page ?? 1, q.perPage ?? 25);
   }
 
-  // ── Services / lead fees ──────────────────────────────────────────────────
+  // ── Taxonomy / lead fees (fees apply to jobs posted from now on) ─────────
 
-  listServices() {
-    return this.prisma.service.findMany({
-      orderBy: { name: 'asc' },
-      select: { slug: true, name: true, leadFeeCredits: true },
+  async listServices() {
+    const rows = await this.prisma.service.findMany({
+      orderBy: { sortOrder: 'asc' },
+      select: {
+        slug: true,
+        name: true,
+        sortOrder: true,
+        _count: { select: { trades: true } },
+      },
     });
+    return rows.map(({ _count, ...s }) => ({
+      ...s,
+      tradeCount: _count.trades,
+    }));
   }
 
-  async updateLeadFee(adminId: string, slug: string, leadFeeCredits: number) {
-    const svc = await this.prisma.service.findUnique({ where: { slug } });
-    if (!svc) throw new NotFoundException('Service not found');
-    // Applies to jobs posted from now on; existing jobs keep the fee they were posted with.
-    const [updated] = await this.prisma.$transaction([
-      this.prisma.service.update({
+  async listTrades(q: AdminPageQueryDto) {
+    const rows = await this.prisma.trade.findMany({
+      where: {
+        ...(q.service ? { serviceSlug: q.service } : {}),
+        ...(q.q
+          ? {
+              OR: [
+                { name: { contains: q.q, mode: 'insensitive' } },
+                { slug: { contains: q.q, mode: 'insensitive' } },
+                { service: { name: { contains: q.q, mode: 'insensitive' } } },
+              ],
+            }
+          : {}),
+      },
+      orderBy: [{ service: { sortOrder: 'asc' } }, { name: 'asc' }],
+      select: {
+        slug: true,
+        name: true,
+        serviceSlug: true,
+        leadFeeCredits: true,
+        service: { select: { name: true } },
+      },
+    });
+    return { data: rows.map(adminTrade) };
+  }
+
+  async updateTradeFee(adminId: string, slug: string, leadFeeCredits: number) {
+    const trade = await this.prisma.trade.findUnique({ where: { slug } });
+    if (!trade) throw new NotFoundException('Trade not found');
+    const updated = await this.prisma.$transaction(async (tx) => {
+      const row = await tx.trade.update({
         where: { slug },
         data: { leadFeeCredits },
-        select: { slug: true, name: true, leadFeeCredits: true },
-      }),
-      this.prisma.adminAuditLog.create({
-        data: {
-          adminId,
-          action: 'service.lead_fee',
-          targetType: 'SERVICE',
-          targetId: slug,
-          details: { from: svc.leadFeeCredits, to: leadFeeCredits },
+        select: {
+          slug: true,
+          name: true,
+          serviceSlug: true,
+          leadFeeCredits: true,
+          service: { select: { name: true } },
         },
-      }),
-    ]);
-    return updated;
+      });
+      await this.audit(tx, adminId, 'trade.lead_fee', 'TRADE', slug, {
+        from: trade.leadFeeCredits,
+        to: leadFeeCredits,
+      });
+      return row;
+    });
+    return adminTrade(updated);
+  }
+
+  /** "Set all trades in this service" in Admin › Lead fees. */
+  async setServiceTradeFees(
+    adminId: string,
+    serviceSlug: string,
+    leadFeeCredits: number,
+  ) {
+    const service = await this.prisma.service.findUnique({
+      where: { slug: serviceSlug },
+      include: { trades: { select: { slug: true, leadFeeCredits: true } } },
+    });
+    if (!service) throw new NotFoundException('Service not found');
+    const { count } = await this.prisma.$transaction(async (tx) => {
+      const res = await tx.trade.updateMany({
+        where: { serviceSlug },
+        data: { leadFeeCredits },
+      });
+      await this.audit(
+        tx,
+        adminId,
+        'service.lead_fee_bulk',
+        'SERVICE',
+        serviceSlug,
+        {
+          to: leadFeeCredits,
+          from: Object.fromEntries(
+            service.trades.map((t) => [t.slug, t.leadFeeCredits]),
+          ),
+        },
+      );
+      return res;
+    });
+    return { serviceSlug, leadFeeCredits, updated: count };
   }
 
   // ── Lists ─────────────────────────────────────────────────────────────────
@@ -785,6 +866,8 @@ export class AdminService {
               | 'EXPIRED',
           }
         : {}),
+      ...(q.service ? { serviceSlug: q.service } : {}),
+      ...(q.trade ? { tradeSlug: q.trade } : {}),
       ...(q.q
         ? {
             OR: [
@@ -807,7 +890,10 @@ export class AdminService {
           id: true,
           jobNumber: true,
           title: true,
+          tradeSlug: true,
           serviceSlug: true,
+          trade: { select: { slug: true, name: true } },
+          service: { select: { slug: true, name: true } },
           postcode: true,
           status: true,
           leadFeeCredits: true,
