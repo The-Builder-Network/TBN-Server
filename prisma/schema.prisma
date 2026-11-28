@@ -65,6 +65,11 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum LeadMatchType {
+  TRADE
+  SERVICE
+}
+
 enum CreditTransactionType {
   WELCOME_BONUS
   PURCHASE
@@ -160,26 +165,26 @@ model User {
 
   // Relations
   tradespersonProfile         TradespersonProfile?
-  jobsPosted                  Job[]                @relation("HomeownerJobs")
-  jobsHired                   Job[]                @relation("HiredTradesperson")
-  leads                       Lead[]               @relation("TradespersonLeads")
-  quotesSent                  Quote[]              @relation("TradespersonQuotes")
-  reviewsWritten              Review[]             @relation("ReviewAuthor")
-  reviewsReceived             Review[]             @relation("ReviewSubject")
+  jobsPosted                  Job[]                 @relation("HomeownerJobs")
+  jobsHired                   Job[]                 @relation("HiredTradesperson")
+  leads                       Lead[]                @relation("TradespersonLeads")
+  quotesSent                  Quote[]               @relation("TradespersonQuotes")
+  reviewsWritten              Review[]              @relation("ReviewAuthor")
+  reviewsReceived             Review[]              @relation("ReviewSubject")
   reviewReplies               ReviewReply[]
-  conversationsAsHomeowner    Conversation[]       @relation("HomeownerConversations")
-  conversationsAsTradesperson Conversation[]       @relation("TradespersonConversations")
+  conversationsAsHomeowner    Conversation[]        @relation("HomeownerConversations")
+  conversationsAsTradesperson Conversation[]        @relation("TradespersonConversations")
   messagesSent                Message[]
   questionsAsked              Question[]
   answersGiven                Answer[]
   answerLikes                 AnswerLike[]
   notifications               Notification[]
   leadCredit                  LeadCredit?
-  creditTransactions          CreditTransaction[]  @relation("CreditOwner")
-  adminCreditTransactions     CreditTransaction[]  @relation("CreditAdmin")
+  creditTransactions          CreditTransaction[]   @relation("CreditOwner")
+  adminCreditTransactions     CreditTransaction[]   @relation("CreditAdmin")
   payments                    Payment[]
-  creditRequests              CreditRequest[]      @relation("CreditRequester")
-  creditRequestsReviewed      CreditRequest[]      @relation("CreditReviewer")
+  creditRequests              CreditRequest[]       @relation("CreditRequester")
+  creditRequestsReviewed      CreditRequest[]       @relation("CreditReviewer")
   adminAuditLogs              AdminAuditLog[]
   verificationsReviewed       TradespersonProfile[] @relation("VerificationReviewer")
 
@@ -200,7 +205,6 @@ model TradespersonProfile {
   username    String  @unique
   companyName String?
   bio         String? @db.Text
-  trade       String?
 
   // Location & work area
   postcode        String?
@@ -234,6 +238,8 @@ model TradespersonProfile {
   // Settings
   guarantee    Boolean @default(false)
   responseTime String?
+  /// Also receive leads for other trades in the services of the trades they picked (fallback matching).
+  relatedLeads Boolean @default(true)
 
   // Aggregates (denormalized for read performance)
   avgRating     Float @default(0)
@@ -244,7 +250,7 @@ model TradespersonProfile {
   updatedAt DateTime @updatedAt
 
   // Relations
-  services         TradespersonService[]
+  trades           TradespersonTrade[]
   qualifications   Qualification[]
   portfolioItems   PortfolioItem[]
   messageTemplates MessageTemplate[]
@@ -257,17 +263,18 @@ model TradespersonProfile {
   @@map("tradesperson_profiles")
 }
 
-model TradespersonService {
+/// A trade the tradesperson offers. Their services are derived from their trades.
+model TradespersonTrade {
   id                    String              @id @default(cuid())
   tradespersonProfileId String
   tradespersonProfile   TradespersonProfile @relation(fields: [tradespersonProfileId], references: [id], onDelete: Cascade)
-  serviceSlug           String
-  /// Empty string means "whole service" (NULL would bypass the unique constraint).
-  tradeSlug             String              @default("")
+  tradeSlug             String
+  trade                 Trade               @relation(fields: [tradeSlug], references: [slug], onDelete: Cascade)
+  createdAt             DateTime            @default(now())
 
-  @@unique([tradespersonProfileId, serviceSlug, tradeSlug])
-  @@index([serviceSlug])
-  @@map("tradesperson_services")
+  @@unique([tradespersonProfileId, tradeSlug])
+  @@index([tradeSlug])
+  @@map("tradesperson_trades")
 }
 
 model Qualification {
@@ -327,8 +334,11 @@ model Job {
 
   title       String
   description String  @db.Text
+  /// The trade the homeowner picked; the job's service is always derived from it on the server.
+  tradeSlug   String
+  trade       Trade   @relation(fields: [tradeSlug], references: [slug])
   serviceSlug String
-  tradeSlug   String?
+  service     Service @relation(fields: [serviceSlug], references: [slug])
 
   // Location
   postcode         String
@@ -344,15 +354,15 @@ model Job {
   /// Lead fee in credits, fixed when the job is posted (never adjusted afterwards).
   leadFeeCredits Int @default(10)
 
-  status        JobStatus @default(ACTIVE)
+  status              JobStatus @default(ACTIVE)
   hiredTradespersonId String?
   hiredTradesperson   User?     @relation("HiredTradesperson", fields: [hiredTradespersonId], references: [id], onDelete: SetNull)
-  hiredAt       DateTime?
-  completedAt   DateTime?
-  closedAt      DateTime?
-  closeReason   String?
+  hiredAt             DateTime?
+  completedAt         DateTime?
+  closedAt            DateTime?
+  closeReason         String?
   /// Listing stops attracting new interest after this date.
-  expiresAt     DateTime?
+  expiresAt           DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -367,6 +377,7 @@ model Job {
   @@index([homeownerId])
   @@index([status])
   @@index([serviceSlug])
+  @@index([tradeSlug])
   @@index([latitude, longitude])
   @@index([createdAt])
   @@index([expiresAt])
@@ -395,14 +406,17 @@ model Lead {
   tradespersonId String
   tradesperson   User   @relation("TradespersonLeads", fields: [tradespersonId], references: [id], onDelete: Cascade)
 
-  status        LeadStatus @default(AVAILABLE)
+  status          LeadStatus @default(AVAILABLE)
   /// Fee in credits copied from the job when the lead was created.
-  creditCost    Int        @default(0)
+  creditCost      Int        @default(0)
   /// Credits currently held for this lead (set on interest, cleared on charge/release).
-  creditsReserved Int      @default(0)
+  creditsReserved Int        @default(0)
   /// Credits actually charged (set when shortlisted).
-  creditsCharged  Int      @default(0)
-  distanceMiles Float?
+  creditsCharged  Int        @default(0)
+  distanceMiles   Float?
+
+  /// Why this tradesperson got the lead: their own trade, or another trade in the same service (fallback).
+  matchType LeadMatchType @default(TRADE)
 
   /// Homeowner invited this tradesperson directly ("Request a quote").
   invited   Boolean   @default(false)
@@ -540,6 +554,9 @@ model Question {
   authorId       String
   author         User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
   serviceSlug    String?
+  /// Optional trade the question is about (service is derived from it when set).
+  tradeSlug      String?
+  trade          Trade?   @relation(fields: [tradeSlug], references: [slug], onDelete: SetNull)
   title          String
   body           String   @db.Text
   answerCount    Int      @default(0)
@@ -549,6 +566,7 @@ model Question {
   answers Answer[]
 
   @@index([serviceSlug])
+  @@index([tradeSlug])
   @@index([createdAt])
   @@map("questions")
 }
@@ -622,23 +640,23 @@ model LeadCredit {
 
 /// Append-only ledger: every change to a credit balance is one row.
 model CreditTransaction {
-  id             String                @id @default(cuid())
-  userId         String
-  user           User                  @relation("CreditOwner", fields: [userId], references: [id], onDelete: Cascade)
-  type           CreditTransactionType
+  id              String                @id @default(cuid())
+  userId          String
+  user            User                  @relation("CreditOwner", fields: [userId], references: [id], onDelete: Cascade)
+  type            CreditTransactionType
   /// Change to the spendable balance (negative = debit).
-  amount         Int
+  amount          Int
   /// Change to the reserved balance.
-  reservedChange Int                   @default(0)
-  balanceAfter   Int
-  reservedAfter  Int
-  leadId         String?
-  paymentId      String?
+  reservedChange  Int                   @default(0)
+  balanceAfter    Int
+  reservedAfter   Int
+  leadId          String?
+  paymentId       String?
   creditRequestId String?
-  adminId        String?
-  admin          User?                 @relation("CreditAdmin", fields: [adminId], references: [id], onDelete: SetNull)
-  note           String?
-  createdAt      DateTime              @default(now())
+  adminId         String?
+  admin           User?                 @relation("CreditAdmin", fields: [adminId], references: [id], onDelete: SetNull)
+  note            String?
+  createdAt       DateTime              @default(now())
 
   @@index([userId, createdAt])
   @@index([leadId])
@@ -713,23 +731,29 @@ model AdminAuditLog {
 
 // ─── Lookup: Services ────────────────────────────────────────
 
+/// Taxonomy is seeded from prisma/data/taxonomy.json (the master copy); only lead fees are edited at runtime.
 model Service {
-  slug           String  @id
-  name           String
-  imageUrl       String?
-  /// Credits charged when a tradesperson is shortlisted for a job in this service.
-  leadFeeCredits Int     @default(10)
+  slug      String @id
+  name      String
+  sortOrder Int    @default(0)
 
   trades Trade[]
+  jobs   Job[]
 
   @@map("services")
 }
 
 model Trade {
-  slug        String  @id
-  name        String
-  serviceSlug String
-  service     Service @relation(fields: [serviceSlug], references: [slug], onDelete: Cascade)
+  slug           String  @id
+  name           String
+  serviceSlug    String
+  service        Service @relation(fields: [serviceSlug], references: [slug], onDelete: Cascade)
+  /// Credits charged when a tradesperson is shortlisted for a job in this trade (admin-editable).
+  leadFeeCredits Int     @default(10)
+
+  tradespeople TradespersonTrade[]
+  jobs         Job[]
+  questions    Question[]
 
   @@index([serviceSlug])
   @@map("trades")

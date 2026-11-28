@@ -23,6 +23,7 @@ import { UploadsModule } from './modules/uploads/uploads.module.js';
 import { SearchModule } from './modules/search/search.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
 import { MaintenanceModule } from './modules/maintenance/maintenance.module.js';
+import { TaxonomyModule } from './modules/taxonomy/taxonomy.module.js';
 
 @Module({
   imports: [
@@ -78,6 +79,7 @@ import { MaintenanceModule } from './modules/maintenance/maintenance.module.js';
     ScheduleModule.forRoot(),
     PrismaModule,
     CommonModule,
+    TaxonomyModule,
     AuthModule,
     UsersModule,
     JobsModule,
