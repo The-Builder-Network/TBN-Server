@@ -1,113 +1,63 @@
-# Lead Matching Algorithm
+# Lead matching (taxonomy v2)
 
-## Overview
+Jobs are posted for a **trade** (e.g. Boiler Installer). Its **service** (e.g. Heating) is derived on the server.
+Tradespeople pick the trades they offer. Matching is trade first, then service.
 
-When a homeowner posts a job, the backend immediately runs the lead-matching algorithm (`matchTradespersons`) to find eligible tradespeople and create **Lead** records for each match. Each lead costs the tradesperson credits to unlock and is valid for **7 days**.
+Code: `JobsService.createMatchedLeads` (on posting), `JobsService.inviteTradesperson` (invites) and
+`JobsService.backfillLeadsForTradesperson` (later changes), in `src/modules/jobs/jobs.service.ts`.
 
----
+## Who can get a lead at all
 
-## Trigger
-
-The algorithm runs synchronously at the end of `JobsService.createJob()`, immediately after the job row is inserted into the database.
-
----
-
-## Step-by-Step Algorithm
-
-### 1. Resolve job location
-Before matching, the job's postcode is geocoded (via the postcodes.io API) to obtain a `latitude` and `longitude`. These coordinates are stored on the `Job` record and passed to the matching function.
-
-### 2. Fetch candidates
-The algorithm queries `TradespersonProfile` for all profiles that satisfy **all three** of the following conditions:
+A tradesperson profile is eligible when **all** of these hold:
 
 | Condition | Detail |
 |---|---|
-| `verificationStatus IN ('APPROVED', 'PENDING')` | The tradesperson has not been explicitly rejected. New registrations are `PENDING` by default. |
-| `latitude IS NOT NULL` | The tradesperson has saved their work area at least once (sets lat/lng from their postcode). |
-| `services` contains `serviceSlug` | The tradesperson offers the same service as the posted job. |
+| Verification not `REJECTED` / `SUSPENDED` | Pending trades get leads so they can preview them; only `APPROVED` trades can express interest |
+| Account `ACTIVE` | Suspended or deleted accounts never match |
+| Work area saved | `latitude`/`longitude` set from their postcode |
+| In radius | Haversine distance from the job ≤ their `workRadiusMiles` |
 
-> **Important:** A tradesperson with no saved work area (`latitude = null`) will never match. They must visit their profile → Work Area tab and save a postcode.
+## Tiers
 
-### 3. Distance filter
-For each candidate, the [Haversine formula](https://en.wikipedia.org/wiki/Haversine_formula) calculates the straight-line distance in miles between the job's coordinates and the tradesperson's coordinates.
+1. **Tier 1, exact trade (`matchType = TRADE`).** Every eligible, in-radius tradesperson who picked the job's trade.
+2. **Tier 2, same service (`matchType = SERVICE`).** Only if tier 1 has fewer than **10 verified** (`APPROVED`) tradespeople
+   (`TRADE_MATCH_TARGET`). Then every eligible, in-radius tradesperson who picked **any trade in the same service** and has
+   `relatedLeads = true` ("Also send me related jobs in my service", on by default) gets one as well.
 
-A candidate **passes** only if:
-```
-distanceMiles <= tradesperson.workRadiusMiles
-```
+A tradesperson gets at most one lead per job (unique on job + tradesperson).
 
-`workRadiusMiles` defaults to **10 miles** when a tradesperson saves their work area.
+## Invites ("Request a quote")
 
-### 4. Create Lead rows
-For every candidate that passes the distance check, a `Lead` record is created:
+The homeowner can invite any approved tradesperson to an open job (max 10 per job), whatever their distance or trades.
+The lead is flagged `invited`, and `matchType` is `TRADE` if they offer the job's trade, else `SERVICE`.
+The response includes `tradeMatch: boolean` so the web app can warn before sending to someone who doesn't list the trade.
 
-```
-Lead {
-  jobId          → the new job
-  tradespersonId → matched tradesperson's userId
-  creditCost     → calculated from the service (see Credit Cost below)
-  distanceMiles  → exact distance to the job
-  expiresAt      → now + 7 days
-  status         → PENDING (tradesperson has not yet unlocked it)
-}
-```
+## Backfill
 
-Duplicate leads (same `jobId` + `tradespersonId`) are silently skipped.
+Runs when a tradesperson replaces their trades (`PUT /users/me/trades`), changes postcode or radius, turns `relatedLeads` on,
+gets approved by an admin, or refreshes leads. It applies the same rules to open (`ACTIVE`, unexpired) jobs they have no lead for yet:
 
-### 5. Return match count
-`createJob` returns `matchedCount` — the number of leads created — in its API response.
+- jobs for one of their trades → `TRADE` lead;
+- with `relatedLeads` on, jobs for another trade in one of their services → `SERVICE` lead, but only while that job still has
+  fewer than 10 verified `TRADE` leads.
 
----
+Existing `SERVICE` leads are upgraded to `TRADE` when the tradesperson adds the job's trade. Backfill never removes leads.
 
-## Credit Cost
+## Fees
 
-Credit costs are defined in [`credit-cost.helper.ts`](src/modules/jobs/credit-cost.helper.ts) via a service → credits map:
+Each trade has `leadFeeCredits` (defaults from `prisma/data/taxonomy.json`, edited in Admin › Lead fees:
+`PATCH /admin/trades/:slug` or `POST /admin/services/:slug/lead-fee` for every trade in a service, both audit-logged).
+The fee is copied onto the job when it is posted and onto each lead (`creditCost`), so changes only affect new jobs.
 
-| Category | Examples | Credits |
-|---|---|---|
-| Handyman / small jobs | cleaning, handyman, pest control | 3–5 |
-| Standard trades | plumbing, electrical, roofing, bathroom fitting | 8–12 |
-| Large projects | loft conversion, extensions, garage conversion | 15–25 |
-| Specialist | architectural, structural engineering, surveying | 20–30 |
+Credits are **reserved** when the tradesperson expresses interest, **charged** when the homeowner shortlists them, and
+**released** if they withdraw, are declined or not selected, or the lead expires.
 
-Services not in the map default to **10 credits**.
+## Expiry
 
-A tradesperson pays the listed credit cost when they **unlock** a lead to see the homeowner's contact details.
+Leads stay open for **7 days** (`LEAD_RESPONSE_DAYS`); listings for **30 days** (`JOB_LISTING_DAYS`). Hourly crons expire both.
 
----
+## Notifications
 
-## Lead Expiry
-
-Leads expire **7 days** after the job is posted. Expired leads cannot be unlocked. The `expiresAt` timestamp is set at creation time.
-
----
-
-## Requirements for a Tradesperson to Receive Leads
-
-For a tradesperson to appear in lead matching, all of the following must be true:
-
-1. **Account status**: `verificationStatus` is `APPROVED` or `PENDING` (not `REJECTED`).
-2. **Work area saved**: The tradesperson has gone to their profile → Work Area tab and saved a postcode — this populates `latitude`, `longitude`, and `workRadiusMiles` on their profile.
-3. **Service registered**: At least one of their listed services matches the job's `serviceSlug`.
-4. **Within radius**: The job's location falls within their `workRadiusMiles`.
-
----
-
-## Lead Lifecycle
-
-```
-Job posted
-    │
-    ▼
-matchTradespersons() runs
-    │
-    ▼
-Lead created (status = PENDING, expires in 7 days)
-    │
-    ├── Tradesperson views lead in their dashboard (truncated details)
-    │
-    └── Tradesperson pays credits to unlock
-            │
-            ▼
-        Lead (status = UNLOCKED) → full homeowner contact shown
-```
+Approved tradespeople are notified (in-app + email) about new leads, naming the trade:
+"New Boiler Installer lead in Leeds: …". Related (`SERVICE`) leads say the job is related to their trades.
+Pending tradespeople get the in-app notification only. Homeowners see "3 Kitchen Fitters are interested in …" once several respond.

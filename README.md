@@ -5,13 +5,49 @@ NestJS 11 · Prisma 7 (Postgres on Neon) · Socket.IO · Stripe Checkout · Rese
 
 ## How the marketplace works
 
-1. **Homeowner posts a job** (title, description, answers, photos, postcode). Matching trades within their work radius get a lead; invited trades ("Request a quote") are flagged.
-2. **Trade expresses interest** — free to send; the job's lead fee (per-service credits) is **held**. Only verified (`APPROVED`) trades can respond; others can preview.
+1. **Homeowner posts a job for a trade** (trade, title, description, answers, photos, postcode). The service is derived from the trade.
+   Tradespeople within their work radius who offer that trade get a lead; if fewer than 10 verified ones match, related trades in the
+   same service get one too (see [LEAD_MATCHING.md](LEAD_MATCHING.md)). Invited trades ("Request a quote") are flagged.
+2. **Trade expresses interest** — free to send; the job's lead fee (per-trade credits, copied onto the job when posted) is **held**. Only verified (`APPROVED`) trades can respond; others can preview.
 3. **Homeowner shortlists** (max 5) — contact details are exchanged, chat opens and the held credits are **charged**. Declining, withdrawing, not being selected or expiry **releases** them.
 4. **Hire → complete → review** (reviews require a hired trade, 365-day window). Trades can ask for a review and request credits back (admin-reviewed).
 5. Credits: 20 welcome credits, packs bought via Stripe Checkout; every movement is an append-only row in `credit_transactions`.
 
 Admin endpoints live under `/api/v1/admin/*` (ADMIN role) and back the separate TBN-Admin-Web app.
+
+## Taxonomy (services & trades)
+
+112 services and 672 trades. Every trade belongs to exactly one service; jobs, tradesperson profiles, lead fees and Q&A all hang off
+the **trade**, and the service is always derived from it.
+
+- **Master file:** `prisma/data/taxonomy.json` (`services: [{slug,name,sortOrder}]`, `trades: [{slug,name,serviceSlug,leadFeeCredits}]`).
+  `prisma/data/taxonomy-legacy.json` maps old (v1) service/trade slugs to the new ones (used by the web app for redirects).
+- **Seed:** `npx prisma db seed` creates missing services/trades and keeps names, order and service in step with the master file.
+  It never overwrites a trade's fee once it exists: fees are owned by admins (Admin › Lead fees). Edit names/slugs only in the master file.
+- **Web copy:** `pnpm taxonomy:sync` copies both files to `TBN-Web/src/data/taxonomy/`; `pnpm taxonomy:check` fails if they differ.
+  Never hand-edit the web copies.
+
+### Main taxonomy-aware endpoints (`/api/v1`)
+
+| Endpoint | Notes |
+|---|---|
+| `GET /taxonomy` | Public. `{ services: [{slug,name,sortOrder}], trades: [{slug,name,serviceSlug,leadFeeCredits}] }` |
+| `POST /jobs` (multipart) | `tradeSlug` required; `serviceSlug` optional and must match the trade's service (else 400). Fee = the trade's current fee |
+| `GET /jobs`, `GET /jobs/:id` | Jobs carry `tradeSlug`, `serviceSlug`, `trade {slug,name}`, `service {slug,name}`; responses list `tradesperson.trades` + `offersJobTrade` |
+| `POST /jobs/:id/invites` | `{ username }` → `{ leadId, alreadyInvited, tradeMatch }` (inviting a non-matching trade is allowed) |
+| `GET /leads`, `GET /leads/:id` | Lead + `matchType` (`TRADE`/`SERVICE`), trade/service refs at top level and in `job`. Filters: `serviceSlug`, `tradeSlug` |
+| `GET /users/me/profile`, `GET /users/:username` | `trades: [{slug,name,serviceSlug,serviceName}]`; `relatedLeads` on `me` only |
+| `PUT /users/me/trades` | `{ tradeSlugs }` replaces the set (0 allowed) and backfills leads → `{ trades, relatedLeads, leadsCreated }` |
+| `PATCH /users/me/profile` | Accepts `relatedLeads: boolean` |
+| `POST /auth/register` | Optional `tradeSlugs` for tradespeople |
+| `GET /search/tradespeople` | `service`, `trade`, `postcode`, `q`, `guarantee`; results include `trades` |
+| `POST /questions`, `GET /questions` | Optional `tradeSlug` (service derived); list filters `service`, `trade`; questions carry `trade`/`service` refs |
+| `GET /admin/trades?q=&service=` | `{ data: [{slug,name,serviceSlug,serviceName,leadFeeCredits}] }` |
+| `PATCH /admin/trades/:slug` | `{ leadFeeCredits }` (audit-logged `trade.lead_fee`) |
+| `POST /admin/services/:slug/lead-fee` | `{ leadFeeCredits }` for every trade in the service (audit-logged `service.lead_fee_bulk`) |
+| `GET /admin/services` | Services with `tradeCount` |
+
+Unknown trade/service slugs on writes return 400. Fee changes only affect jobs posted afterwards.
 
 ## Setup
 
@@ -19,7 +55,7 @@ Admin endpoints live under `/api/v1/admin/*` (ADMIN role) and back the separate 
 pnpm install
 cp .env.example .env            # fill in values (see below)
 npx prisma migrate deploy       # uses DIRECT_URL (non-pooled)
-npx prisma db seed              # services, trades and per-service lead fees
+npx prisma db seed              # services + trades from prisma/data/taxonomy.json (never overwrites fees)
 pnpm tsx scripts/create-admin.ts   # admin@thebuildernetwork.com; password → .admin-credentials (git-ignored)
 pnpm start:dev                  # http://localhost:3000
 ```
@@ -45,7 +81,8 @@ In production, add a webhook endpoint at `https://<api-host>/api/v1/payments/web
 ```bash
 pnpm lint
 npx tsc -p tsconfig.build.json --noEmit
-node scripts/smoke-lifecycle.mjs   # full marketplace lifecycle against a running dev server (never on prod)
+pnpm taxonomy:check               # web copy of the taxonomy is in sync
+node scripts/smoke-lifecycle.mjs   # full lifecycle incl. trade matching, fees, search, Q&A against a running dev server (never on prod)
 ```
 
 ## Notes
