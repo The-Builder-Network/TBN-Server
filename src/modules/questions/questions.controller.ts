@@ -52,7 +52,7 @@ export class QuestionsController {
     } else if (query.authorId === 'mine') {
       query.authorId = undefined;
     }
-    return this.questionsService.getQuestions(query);
+    return this.questionsService.getQuestions(query, user);
   }
 
   // ── GET /questions/:id — public, include likedByMe if authed ─────────────
@@ -60,7 +60,7 @@ export class QuestionsController {
   @Get('questions/:id')
   @UseGuards(OptionalJwtAuthGuard)
   async getQuestion(@Param('id') id: string, @CurrentUser() user?: JwtPayload) {
-    return this.questionsService.getQuestion(id, user?.sub);
+    return this.questionsService.getQuestion(id, user);
   }
 
   // ── POST /questions/:id/answers — TRADESPERSON only ──────────────────────

@@ -559,6 +559,8 @@ model Question {
   trade          Trade?   @relation(fields: [tradeSlug], references: [slug], onDelete: SetNull)
   title          String
   body           String   @db.Text
+  /// Asker chose "Hide my name": public views show "Anonymous" (admins and the asker still see the author).
+  hideAuthorName Boolean  @default(false)
   answerCount    Int      @default(0)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt

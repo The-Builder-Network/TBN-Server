@@ -1,6 +1,13 @@
-import { IsString, IsOptional, MinLength, MaxLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsString,
+  IsOptional,
+  MinLength,
+  MaxLength,
+} from 'class-validator';
 import { Transform } from 'class-transformer';
 import { stripHtml } from '../../../common/sanitize.helper.js';
+import { toBool } from '../../../common/transforms.js';
 
 export class CreateQuestionDto {
   @Transform(({ value }: { value: unknown }) => stripHtml(value))
@@ -20,6 +27,12 @@ export class CreateQuestionDto {
   @IsString()
   @MaxLength(100)
   tradeSlug?: string;
+
+  /** Show "Anonymous" instead of the asker's name on public views. */
+  @IsOptional()
+  @Transform(toBool)
+  @IsBoolean()
+  hideAuthorName?: boolean;
 
   /** Legacy: used only when no trade is given. */
   @IsOptional()

@@ -21,6 +21,31 @@ function questionWhere(idOrNumber: string): Prisma.QuestionWhereUniqueInput {
 
 const tradeRef = { select: { slug: true, name: true } } as const;
 
+export const ANONYMOUS_NAME = 'Anonymous';
+
+/**
+ * Who may see the real asker of a question: the asker themself and admins.
+ * Everyone else gets "Anonymous" with no avatar or id when the asker hid their name.
+ */
+export function asker(
+  q: {
+    hideAuthorName: boolean;
+    authorId: string;
+    author: { name: string; avatarUrl?: string | null };
+  },
+  viewer?: { sub: string; role: string },
+) {
+  const isMine = !!viewer && viewer.sub === q.authorId;
+  const reveal = !q.hideAuthorName || isMine || viewer?.role === 'ADMIN';
+  return {
+    authorName: reveal ? q.author.name : ANONYMOUS_NAME,
+    authorAvatar: reveal ? (q.author.avatarUrl ?? undefined) : undefined,
+    authorId: reveal ? q.authorId : undefined,
+    hideAuthorName: q.hideAuthorName,
+    isMine,
+  };
+}
+
 @Injectable()
 export class QuestionsService {
   constructor(
@@ -59,6 +84,7 @@ export class QuestionsService {
         body: dto.body,
         tradeSlug: dto.tradeSlug,
         serviceSlug,
+        hideAuthorName: dto.hideAuthorName ?? false,
       },
     });
     return { id: question.id, questionNumber: question.questionNumber };
@@ -66,7 +92,10 @@ export class QuestionsService {
 
   // ── GET /questions ───────────────────────────────────────────────────────
 
-  async getQuestions(query: GetQuestionsQueryDto) {
+  async getQuestions(
+    query: GetQuestionsQueryDto,
+    viewer?: { sub: string; role: string },
+  ) {
     const {
       trade,
       authorId,
@@ -81,6 +110,10 @@ export class QuestionsService {
       ...(service ? { serviceSlug: service } : {}),
       ...(trade ? { tradeSlug: trade } : {}),
       ...(authorId ? { authorId } : {}),
+      // Filtering by author must not unmask anonymous questions of someone else.
+      ...(authorId && authorId !== viewer?.sub && viewer?.role !== 'ADMIN'
+        ? { hideAuthorName: false }
+        : {}),
     };
 
     const [total, questions] = await Promise.all([
@@ -91,7 +124,7 @@ export class QuestionsService {
         skip: (page - 1) * perPage,
         take: perPage,
         include: {
-          author: { select: { name: true } },
+          author: { select: { name: true, avatarUrl: true } },
           trade: tradeRef,
           answers: {
             select: { isBest: true },
@@ -112,7 +145,7 @@ export class QuestionsService {
       tradeSlug: q.tradeSlug ?? undefined,
       trade: q.trade,
       service: serviceOf(q.serviceSlug),
-      authorName: q.author.name,
+      ...asker(q, viewer),
       answerCount: q.answerCount,
       hasBestAnswer: q.answers.some((a) => a.isBest),
       createdAt: q.createdAt.toISOString(),
@@ -131,7 +164,8 @@ export class QuestionsService {
 
   // ── GET /questions/:id ────────────────────────────────────────────────────
 
-  async getQuestion(id: string, currentUserId?: string) {
+  async getQuestion(id: string, viewer?: { sub: string; role: string }) {
+    const currentUserId = viewer?.sub;
     const question = await this.prisma.question.findUnique({
       where: questionWhere(id),
       include: {
@@ -183,9 +217,7 @@ export class QuestionsService {
       tradeSlug: question.tradeSlug ?? undefined,
       trade: question.trade,
       service: serviceOf(question.serviceSlug),
-      authorName: question.author.name,
-      authorAvatar: question.author.avatarUrl ?? undefined,
-      authorId: question.authorId,
+      ...asker(question, viewer),
       createdAt: question.createdAt.toISOString(),
       answers: question.answers.map((a) => ({
         id: a.id,
