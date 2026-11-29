@@ -37,6 +37,12 @@ export class AdminController {
     return this.admin.getStats();
   }
 
+  /** Top services by number of jobs posted (all time, with the last 30 days alongside). */
+  @Get('stats/jobs-by-service')
+  jobsByService() {
+    return this.admin.getJobsByService();
+  }
+
   // ── Verification ──
   @Get('verifications')
   verifications(@Query() q: AdminPageQueryDto) {

@@ -92,6 +92,41 @@ export class AdminService {
 
   // ── Dashboard ─────────────────────────────────────────────────────────────
 
+  async getJobsByService(limit = 10) {
+    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const [all, recent, services] = await Promise.all([
+      this.prisma.job.groupBy({ by: ['serviceSlug'], _count: { _all: true } }),
+      this.prisma.job.groupBy({
+        by: ['serviceSlug'],
+        where: { createdAt: { gte: since } },
+        _count: { _all: true },
+      }),
+      this.prisma.service.findMany({ select: { slug: true, name: true } }),
+    ]);
+    const names = new Map(services.map((s) => [s.slug, s.name]));
+    const last30 = new Map(recent.map((r) => [r.serviceSlug, r._count._all]));
+    const rows = all
+      .map((r) => ({
+        slug: r.serviceSlug,
+        name: names.get(r.serviceSlug) ?? r.serviceSlug,
+        count: r._count._all,
+        last30Days: last30.get(r.serviceSlug) ?? 0,
+      }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    const top = rows.slice(0, limit);
+    const rest = rows.slice(limit);
+    return {
+      total: rows.reduce((n, r) => n + r.count, 0),
+      services: top,
+      /** Everything beyond the top `limit`, summed. */
+      other: {
+        services: rest.length,
+        count: rest.reduce((n, r) => n + r.count, 0),
+        last30Days: rest.reduce((n, r) => n + r.last30Days, 0),
+      },
+    };
+  }
+
   async getStats() {
     const [
       pendingVerifications,

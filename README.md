@@ -45,6 +45,7 @@ the **trade**, and the service is always derived from it.
 | `GET /search/tradespeople` | `service`, `trade`, `postcode`, `q`, `guarantee`; results include `trades` |
 | `POST /questions`, `GET /questions` | Optional `tradeSlug` (service derived); list filters `service`, `trade`; questions carry `trade`/`service` refs |
 | `POST /questions` `hideAuthorName` | `true` masks the asker as `Anonymous` (no `authorAvatar`/`authorId`) on `GET /questions`, `GET /questions/:id` for everyone except the asker (`isMine: true`, own name still returned) and admins. `?authorId=` never returns someone else's anonymous questions |
+| `GET /admin/stats/jobs-by-service` | Admin only. `{ total, services: [{slug,name,count,last30Days}] (top 10 by job count), other: {services,count,last30Days} }` for the dashboard card |
 | `GET /admin/trades?q=&service=` | `{ data: [{slug,name,serviceSlug,serviceName,leadFeeCredits}] }` |
 | `PATCH /admin/trades/:slug` | `{ leadFeeCredits }` (audit-logged `trade.lead_fee`) |
 | `POST /admin/services/:slug/lead-fee` | `{ leadFeeCredits }` for every trade in the service (audit-logged `service.lead_fee_bulk`) |
