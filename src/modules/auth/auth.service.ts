@@ -9,13 +9,18 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcryptjs';
 import { randomBytes } from 'crypto';
-import type { User } from '@prisma/client';
+import { Prisma, type User } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { MailService } from '../../common/mail.service.js';
 import { CreditsService, WELCOME_CREDITS } from '../credits/credits.service.js';
 import { TaxonomyService } from '../taxonomy/taxonomy.service.js';
 import type { RegisterDto } from './dto/register.dto.js';
 import type { LoginDto } from './dto/login.dto.js';
+import {
+  normaliseUsername,
+  usernameBase,
+  usernameProblem,
+} from './username.js';
 
 export interface JwtPayload {
   sub: string;
@@ -78,20 +83,70 @@ export class AuthService {
     };
   }
 
+  /** True when a (normalised) username is used by any account, case-insensitively. */
+  private async usernameTaken(username: string): Promise<boolean> {
+    const insensitive = { equals: username, mode: 'insensitive' as const };
+    const [profile, user] = await Promise.all([
+      this.prisma.tradespersonProfile.findFirst({
+        where: { username: insensitive },
+        select: { id: true },
+      }),
+      this.prisma.user.findFirst({
+        where: { username: insensitive },
+        select: { id: true },
+      }),
+    ]);
+    return !!(profile || user);
+  }
+
+  /** GET /auth/username-available — live check for the sign-up form. */
+  async checkUsername(
+    raw: string,
+  ): Promise<{ available: boolean; username: string; reason?: string }> {
+    const username = normaliseUsername(raw);
+    const reason =
+      usernameProblem(username) ??
+      ((await this.usernameTaken(username))
+        ? 'That username is already taken'
+        : null);
+    return reason
+      ? { available: false, username, reason }
+      : { available: true, username };
+  }
+
+  /**
+   * Fallback for registrations without a chosen username: "johnsmith", then
+   * "johnsmith2", "johnsmith3", … picking the first free one across all accounts.
+   */
   private async generateUsername(name: string): Promise<string> {
-    const base =
-      name
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, '')
-        .slice(0, 30) || 'user';
-    for (let n = 1; n < 1000; n++) {
+    const base = usernameBase(name);
+    const [profiles, users] = await Promise.all([
+      this.prisma.tradespersonProfile.findMany({
+        where: { username: { startsWith: base, mode: 'insensitive' } },
+        select: { username: true },
+      }),
+      this.prisma.user.findMany({
+        where: { username: { startsWith: base, mode: 'insensitive' } },
+        select: { username: true },
+      }),
+    ]);
+    const used = new Set(
+      [...profiles, ...users].map((r) => r.username?.toLowerCase()),
+    );
+    for (let n = 1; n < used.size + 2; n++) {
       const candidate = n === 1 ? base : `${base}${n}`;
-      const taken = await this.prisma.user.findUnique({
-        where: { username: candidate },
-      });
-      if (!taken) return candidate;
+      if (!used.has(candidate) && !usernameProblem(candidate)) return candidate;
     }
     return `${base}${randomBytes(3).toString('hex')}`;
+  }
+
+  /** Whether a Prisma unique violation was on the given column. */
+  private static uniqueOn(err: unknown, column: string): boolean {
+    return (
+      err instanceof Prisma.PrismaClientKnownRequestError &&
+      err.code === 'P2002' &&
+      JSON.stringify(err.meta ?? {}).includes(column)
+    );
   }
 
   // ── Register ────────────────────────────────────────────────
@@ -105,13 +160,59 @@ export class AuthService {
 
     const passwordHash = await bcrypt.hash(dto.password, 12);
     const emailVerifyToken = randomBytes(32).toString('hex');
-    const username = await this.generateUsername(dto.name);
     const isTrade = dto.role === 'TRADESPERSON';
+    // Tradespeople choose their public username; everyone else (and legacy
+    // clients that send none) get one derived from their name.
+    const chosen = dto.username ? normaliseUsername(dto.username) : null;
+    if (chosen) {
+      if (!isTrade)
+        throw new BadRequestException(
+          'Only tradespeople can choose a username',
+        );
+      const problem = usernameProblem(chosen);
+      if (problem) throw new BadRequestException(problem);
+      if (await this.usernameTaken(chosen))
+        throw new ConflictException('That username is already taken');
+    }
     const tradeSlugs =
       isTrade && dto.tradeSlugs?.length
         ? await this.taxonomy.requireTrades(dto.tradeSlugs)
         : [];
 
+    // A derived username can lose a race with a concurrent sign-up: retry with a fresh one.
+    for (let attempt = 0; ; attempt++) {
+      const username = chosen ?? (await this.generateUsername(dto.name));
+      try {
+        return await this.createAccount(
+          dto,
+          username,
+          passwordHash,
+          emailVerifyToken,
+          tradeSlugs,
+        );
+      } catch (err) {
+        if (AuthService.uniqueOn(err, 'username')) {
+          if (chosen || attempt >= 2)
+            throw new ConflictException('That username is already taken');
+          continue;
+        }
+        if (AuthService.uniqueOn(err, 'email'))
+          throw new ConflictException(
+            'An account with this email already exists',
+          );
+        throw err;
+      }
+    }
+  }
+
+  private async createAccount(
+    dto: RegisterDto,
+    username: string,
+    passwordHash: string,
+    emailVerifyToken: string,
+    tradeSlugs: string[],
+  ) {
+    const isTrade = dto.role === 'TRADESPERSON';
     const user = await this.prisma.$transaction(async (tx) => {
       const created = await tx.user.create({
         data: {

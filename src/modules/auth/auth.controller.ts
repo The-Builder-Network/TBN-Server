@@ -5,6 +5,7 @@ import {
   HttpCode,
   HttpStatus,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
@@ -20,6 +21,7 @@ import {
   ChangePasswordDto,
   CheckEmailDto,
   CheckPhoneDto,
+  UsernameAvailableDto,
 } from './dto/account.dto.js';
 import { CurrentUser } from './decorators/current-user.decorator.js';
 import type { JwtPayload } from './auth.service.js';
@@ -107,6 +109,12 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   checkEmail(@Body() dto: CheckEmailDto) {
     return this.authService.checkEmail(dto.email);
+  }
+
+  @Get('username-available')
+  @Throttle(LOOKUP)
+  usernameAvailable(@Query() q: UsernameAvailableDto) {
+    return this.authService.checkUsername(q.username);
   }
 
   @Post('check-phone')

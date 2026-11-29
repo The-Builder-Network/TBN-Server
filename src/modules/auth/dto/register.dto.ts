@@ -40,6 +40,16 @@ export class RegisterDto {
   })
   phone?: string;
 
+  /**
+   * TRADESPERSON only: chosen public username (/tradesperson/<username>).
+   * Rules and uniqueness are enforced in AuthService for clear messages;
+   * omitted by legacy clients, which get one derived from their name.
+   */
+  @IsOptional()
+  @IsString()
+  @MaxLength(60)
+  username?: string;
+
   /** TRADESPERSON only: the trades they offer (validated against the DB). */
   @IsOptional()
   @IsArray()

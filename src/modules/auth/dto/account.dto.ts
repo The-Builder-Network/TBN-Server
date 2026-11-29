@@ -26,6 +26,12 @@ export class CheckEmailDto {
   email!: string;
 }
 
+export class UsernameAvailableDto {
+  @IsString()
+  @MaxLength(60)
+  username!: string;
+}
+
 export class CheckPhoneDto {
   @IsString()
   @Matches(/^\+44[1-9]\d{9}$/)
