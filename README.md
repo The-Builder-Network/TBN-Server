@@ -40,6 +40,7 @@ the **trade**, and the service is always derived from it.
 | `PUT /users/me/trades` | `{ tradeSlugs }` replaces the set (0 allowed) and backfills leads → `{ trades, relatedLeads, leadsCreated }` |
 | `PATCH /users/me/profile` | Accepts `relatedLeads: boolean` |
 | `POST /auth/register` | Optional `tradeSlugs` for tradespeople. Tradespeople send their chosen `username` (400 if invalid or reserved, 409 if taken, race-safe); without one it is derived from the name (`johnsmith`, `johnsmith2`, …) |
+| `POST /auth/register`, `PATCH /users/me`, `POST /auth/check-phone` `phone` | UK numbers only. Accepts `07911 123456`, `01/02/03` landlines, `+44 …`, `+44 (0)…`, `0044…` with spaces; stored and returned as E.164 (`+447911123456`). Freephone/premium/personal/pager ranges and non-UK numbers get 400. Rules in `src/common/uk-phone.ts` |
 | `GET /auth/username-available?username=` | Public, throttled. `{ available, username, reason? }` with `username` normalised to lowercase. Rules: 3–30 chars, `a-z 0-9 -`, no leading/trailing/double hyphen, not reserved (see `src/modules/auth/username.ts`), unique across all accounts (case-insensitive). Usernames are permanent: there is no endpoint to change one |
 | `GET /search/tradespeople` | `service`, `trade`, `postcode`, `q`, `guarantee`; results include `trades` |
 | `POST /questions`, `GET /questions` | Optional `tradeSlug` (service derived); list filters `service`, `trade`; questions carry `trade`/`service` refs |

@@ -8,6 +8,11 @@ import {
 } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { toBool, toTrimmed } from '../../../common/transforms.js';
+import {
+  UK_PHONE_E164,
+  UK_PHONE_MESSAGE,
+  toUkPhone,
+} from '../../../common/uk-phone.js';
 
 export class UpdateUserDto {
   @IsOptional()
@@ -18,10 +23,9 @@ export class UpdateUserDto {
   name?: string;
 
   @IsOptional()
+  @Transform(toUkPhone)
   @IsString()
-  @Matches(/^\+44[1-9]\d{9}$/, {
-    message: 'Phone must be a valid UK number (e.g. +447911123456)',
-  })
+  @Matches(UK_PHONE_E164, { message: UK_PHONE_MESSAGE })
   phone?: string;
 
   @IsOptional()

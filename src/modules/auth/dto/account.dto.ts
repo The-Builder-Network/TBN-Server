@@ -7,6 +7,11 @@ import {
 } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { toEmail } from '../../../common/transforms.js';
+import {
+  UK_PHONE_E164,
+  UK_PHONE_MESSAGE,
+  toUkPhone,
+} from '../../../common/uk-phone.js';
 
 export class ChangePasswordDto {
   @IsString()
@@ -33,7 +38,8 @@ export class UsernameAvailableDto {
 }
 
 export class CheckPhoneDto {
+  @Transform(toUkPhone)
   @IsString()
-  @Matches(/^\+44[1-9]\d{9}$/)
+  @Matches(UK_PHONE_E164, { message: UK_PHONE_MESSAGE })
   phone!: string;
 }
