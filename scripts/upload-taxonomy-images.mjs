@@ -22,12 +22,10 @@ const valid = new Set(tax[kind].map((x) => x.slug));
 const manifestPath = path.join(root, '..', 'TBN-Web/src/data/taxonomy/image-manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 
-const files = readdirSync(dir).filter((f) => f.endsWith('.webp'));
-const unknown = files.filter((f) => !valid.has(f.slice(0, -5)));
-if (unknown.length) {
-  console.error('Not a known slug:', unknown.join(', '));
-  process.exit(1);
-}
+const all = readdirSync(dir).filter((f) => f.endsWith('.webp'));
+const files = all.filter((f) => valid.has(f.slice(0, -5)));
+const skipped = all.filter((f) => !files.includes(f));
+if (skipped.length) console.warn('Skipping (not a known slug):', skipped.join(', '));
 console.log(`${files.length} ${kind} images (${valid.size - files.length} slugs without one)`);
 if (dry) process.exit(0);
 
