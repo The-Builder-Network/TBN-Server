@@ -85,12 +85,12 @@ In production, add a webhook endpoint at `https://<api-host>/api/v1/payments/web
 One Amazon Linux 2023 host runs everything: nginx serves `~/TBN-Web/dist` (site) and `~/TBN-Admin-Web/dist` (admin), proxies `/api/` to the API on :3000, and PM2 runs the API as `the-builder-network-server`. Local dev and production share one Neon database, so migrations must be additive.
 
 ```bash
-# per repo: cd ~/<repo> && git pull --ff-only && pnpm install --frozen-lockfile
-# TBN-Server
-pnpm exec prisma migrate deploy && pnpm build && pm2 restart the-builder-network-server
-# TBN-Web / TBN-Admin-Web (VITE_* come from each repo's .env, e.g. VITE_TAXONOMY_IMAGE_BASE=<CloudFront URL>)
-pnpm build
+# TBN-Server, on the EC2
+git pull --ff-only && pnpm install --frozen-lockfile
+pnpm exec prisma generate && pnpm exec prisma migrate deploy && pm2 restart the-builder-network-server
 ```
+
+**Never run `vite build` on the EC2** (2 GB RAM, it freezes the host and takes the site down). Build TBN-Web and TBN-Admin-Web on your machine with the production values (`VITE_API_URL=/api/v1` and `VITE_TAXONOMY_IMAGE_BASE=<CloudFront URL>` for the web, `VITE_API_URL=https://thebuildernetwork.com` for the admin), tar the `dist/` folder, `scp` it up and swap it for `~/<repo>/dist`. `git pull` those two repos on the server too so it matches. Back up each `.env` before changing it.
 
 Service and trade photos: `node scripts/upload-taxonomy-images.mjs <services|trades> <folder>` uploads `<slug>.webp` files to S3 (`taxonomy/<kind>/`) and updates the web manifest (commit it, then rebuild the web).
 
