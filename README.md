@@ -80,6 +80,20 @@ In production, add a webhook endpoint at `https://<api-host>/api/v1/payments/web
 `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`,
 `checkout.session.expired` and `charge.refunded`, and use its signing secret.
 
+## Production (EC2)
+
+One Amazon Linux 2023 host runs everything: nginx serves `~/TBN-Web/dist` (site) and `~/TBN-Admin-Web/dist` (admin), proxies `/api/` to the API on :3000, and PM2 runs the API as `the-builder-network-server`. Local dev and production share one Neon database, so migrations must be additive.
+
+```bash
+# per repo: cd ~/<repo> && git pull --ff-only && pnpm install --frozen-lockfile
+# TBN-Server
+pnpm exec prisma migrate deploy && pnpm build && pm2 restart the-builder-network-server
+# TBN-Web / TBN-Admin-Web (VITE_* come from each repo's .env, e.g. VITE_TAXONOMY_IMAGE_BASE=<CloudFront URL>)
+pnpm build
+```
+
+Service and trade photos: `node scripts/upload-taxonomy-images.mjs <services|trades> <folder>` uploads `<slug>.webp` files to S3 (`taxonomy/<kind>/`) and updates the web manifest (commit it, then rebuild the web).
+
 ## Checks
 
 ```bash
